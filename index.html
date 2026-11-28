@@ -7,6 +7,9 @@
 <meta name="description" content="HiDae is a reflection card app. Draw a watercolour card, reveal a word, and talk it through with Aria, the companion you name. Not fortune-telling. Free to start.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://kai-ilki.github.io/HiDae-Site/">
+<link rel="alternate" hreflang="en" href="https://kai-ilki.github.io/HiDae-Site/">
+<link rel="alternate" hreflang="zh-Hant" href="https://kai-ilki.github.io/HiDae-Site/zh/">
+<link rel="alternate" hreflang="x-default" href="https://kai-ilki.github.io/HiDae-Site/">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
@@ -24,7 +27,17 @@
 <meta name="twitter:description" content="The cards don't tell the future. They mirror what's hidden inside you.">
 <meta name="twitter:image" content="https://kai-ilki.github.io/HiDae-Site/assets/icon.png">
 
-<script>document.documentElement.classList.add("js")</script>
+<script>
+/* Chinese-language phones go to the 繁中 page, unless the visitor picked a language with the EN / 中文 switch. */
+(function () {
+  try {
+    var saved = localStorage.getItem("hidae-lang");
+    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    if (!saved && /^zh\b/i.test(langs[0] || "")) { location.replace("zh/" + location.hash); }
+  } catch (e) {}
+})();
+document.documentElement.classList.add("js");
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -100,6 +113,9 @@
     transition: background-color .15s ease;
   }
   .pill:hover { background: var(--gold-pressed); }
+  .lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font: 600 14px/1 var(--ui); color: var(--ink-2); text-decoration: none; }
+  .lang:hover { color: var(--ink); }
+  .top-acts { display: flex; align-items: center; gap: 4px; }
 
   /* ---------- Store buttons ---------- */
   .stores { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -476,7 +492,7 @@
       <img src="assets/icon.png" alt="" width="32" height="32">
       <span class="wordmark">HiDae</span>
     </a>
-    <a class="pill" href="#download">Get the app</a>
+    <div class="top-acts"><a class="lang" href="zh/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh">中文</a><a class="pill" href="#download">Get the app</a></div>
   </div>
 </header>
 
@@ -921,6 +937,9 @@
   $("[data-swap]").addEventListener("click", swap);
   preload(nextC);
 })();
+</script>
+<script>
+document.querySelectorAll("[data-lang]").forEach(function (a) { a.addEventListener("click", function () { try { localStorage.setItem("hidae-lang", a.getAttribute("data-lang")); } catch (e) {} }); });
 </script>
 </body>
 </html>
