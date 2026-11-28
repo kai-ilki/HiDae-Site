@@ -231,6 +231,23 @@
     .cardface { padding: 28px 24px; }
   }
 
+  /* Share card (prototype of the app's share feature): drawn on a canvas on the device */
+  .r-mine { display: block; width: 100%; margin-top: 12px; min-height: 84px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--ground); font: 16px/1.5 var(--ui); color: var(--ink); resize: vertical; }
+  .r-mine::placeholder { color: var(--ink-3); }
+  .r-mine:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-tint); }
+  .share { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; padding: 18px; border-radius: var(--r-content); border: 1px solid var(--line); background: var(--ground); box-shadow: var(--sh-card); }
+  .share-prev { flex: none; width: 112px; aspect-ratio: 9 / 16; height: auto; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); box-shadow: var(--sh-float); }
+  .share-prev:not([src]) { opacity: 0; }
+  .share-side { flex: 1; min-width: 0; }
+  .tog { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 15px; line-height: 1.35; color: var(--ink-2); cursor: pointer; }
+  .tog input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--gold); }
+  .draw .share-btn { margin-top: 10px; height: 48px; padding: 0 22px; box-shadow: var(--sh-gold); }
+  .share-btn svg { width: 18px; height: 18px; }
+  .share-hint { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+  .share-status { margin-top: 4px; font-size: 13px; color: var(--gold-text); }
+  .share-status:empty { display: none; }
+  @media (max-width: 380px) { .share { gap: 14px; padding: 14px; } .share-prev { width: 92px; } }
+
   /* ---------- Section scaffolding ---------- */
   section { padding: 72px 0; }
   .head { max-width: 640px; margin-bottom: 40px; }
@@ -596,9 +613,20 @@
             <ul class="r-chips" data-look aria-label="你可能會注意到的細節"></ul>
             <p class="eyebrow r-step">寫</p>
             <p class="r-starter" data-starter></p>
-            <p class="r-note">在 App 裡，你可以用自己的話把這句寫完。</p>
+            <textarea class="r-mine" data-mine rows="3" maxlength="140" aria-label="用你自己的話把這句寫完" placeholder="用你自己的話把這句寫完⋯⋯"></textarea>
+            <p class="r-note">可以不寫。內容只留在這個頁面，不會儲存，也不會傳出去。</p>
           </div>
           <div class="r-cta">
+            <div class="share">
+              <img class="share-prev" data-share-prev alt="分享卡預覽" width="1080" height="1920">
+              <div class="share-side">
+                <label class="tog"><input type="checkbox" data-share-q checked> 放上我的問題</label>
+                <label class="tog"><input type="checkbox" data-share-w> 放上我寫的話</label>
+                <button class="pill share-btn" type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>分享這張卡</button>
+                <p class="share-hint">會產生一張 9:16 的圖片，適合發 IG 限動。圖片會直接在你的裝置上產生，不會上傳。</p>
+                <p class="share-status" aria-live="polite" data-share-status></p>
+              </div>
+            </div>
             <p class="r-line">你的潛意識正等著問你下一題。</p>
             <button class="again" type="button" data-draw>
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>
@@ -941,7 +969,7 @@
     lastC = c; lastW = w; nextC = pick(CARDS.length, c);
     flip.classList.remove("is-up"); result.classList.remove("is-up");
     (first ? Promise.resolve() : wait(450)).then(function () {
-      deck.hidden = true; result.hidden = false; root.classList.add("is-drawn");
+      deck.hidden = true; result.hidden = false; root.classList.add("is-drawn"); mine.value = "";
       $("[data-asked]").textContent = qEl.textContent;
       var q2 = $("[data-q2]"); q2.textContent = qEl.textContent; q2.className = qEl.className;
       img.src = src(c);
@@ -955,9 +983,139 @@
     }).then(function () { return wait(60); }).then(function () {
       flip.classList.add("is-up"); result.classList.add("is-up");
       var top = result.getBoundingClientRect().top; if (top < 0 || (first && top > window.innerHeight * .6)) { result.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
-      preload(nextC); busy = false;
+      preload(nextC); busy = false; refresh();
     });
   }
+  /* Share card: draws a 1080x1920 image on a canvas, on the device. Nothing is uploaded. */
+  var T = {"fonts": {"q": "400 48px \"Playfair Display\", \"Noto Serif TC\", serif", "w": "400 42px \"Playfair Display\", \"Noto Serif TC\", serif", "word": "600 68px \"Playfair Display\", \"Noto Serif TC\", serif", "eb": "700 26px \"Plus Jakarta Sans\", \"PingFang TC\", sans-serif", "cta": "600 50px \"Playfair Display\", \"Noto Serif TC\", serif", "url": "500 30px \"Plus Jakarta Sans\", \"PingFang TC\", sans-serif", "brand": "700 56px \"Playfair Display\", Georgia, serif"}, "ebQ": "我的問題", "ebW": "今天的詞", "upper": false, "wsp": 10, "join": "", "ell": "⋯", "cta": "到 HiDae 試抽一張卡", "url": "kai-ilki.github.io/HiDae-Site/zh", "icon": "../assets/icon.png", "file": "hidae-card.png", "saved": "圖片已下載。", "err": "圖片產生失敗，請再試一次。"};
+  var prev = $("[data-share-prev]"), qT = $("[data-share-q]"), wT = $("[data-share-w]"), mine = $("[data-mine]"), sBtn = $("[data-share]"), sStat = $("[data-share-status]");
+  var blob = null, pend = 0, timer = 0;
+  var TOK = /[⺀-鿿豈-﫿︰-﹏＀-￯　-〿]|[^\s⺀-鿿豈-﫿︰-﹏＀-￯　-〿]+|\s+/g;
+  var CLOSE = "，。、！？：；」』）⋯…,.!?;:)";
+  function wrap(x, text, maxW, maxLines) {
+    var toks = text.match(TOK) || [], lines = [], line = "";
+    toks.forEach(function (t) {
+      var sp = /^\s+$/.test(t);
+      if (!line && sp) return;
+      if (line && !sp && CLOSE.indexOf(t) < 0 && x.measureText(line + t).width > maxW) { lines.push(line.replace(/\s+$/, "")); line = t; }
+      else line += t;
+    });
+    if (line) lines.push(line.replace(/\s+$/, ""));
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var l = lines[maxLines - 1];
+      while (l.length > 1 && x.measureText(l + T.ell).width > maxW) l = l.slice(0, -1);
+      lines[maxLines - 1] = l.replace(/[\s，,。.]+$/, "") + T.ell;
+    }
+    return lines;
+  }
+  /* same line count, narrowest width: avoids a lone last word ("loud?") */
+  function bwrap(x, text, maxW, maxLines) {
+    var a = wrap(x, text, maxW, maxLines), lo = maxW * .5, hi = maxW;
+    if (a.length < 2 || a.length >= maxLines) return a;
+    for (var i = 0; i < 8; i++) { var m = (lo + hi) / 2; if (wrap(x, text, m, 99).length > a.length) lo = m; else hi = m; }
+    return wrap(x, text, hi, maxLines);
+  }
+  function rr(x, l, t, w, h, r) { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); }
+  function spaced(x, px) { if ("letterSpacing" in x) x.letterSpacing = px + "px"; }
+  function loadImg(u) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = u; }); }
+  function render() {
+    var card = CARDS[lastC], word = WORDS[lastW], q = $("[data-asked]").textContent;
+    var showQ = qT.checked, txt = mine.value.replace(/\s+/g, " ").trim(), showW = wT.checked && !!txt;
+    var wtext = showW ? card[3].replace(/(\.\.\.|…|⋯+)\s*$/, "") + T.join + txt : "";
+    var shown = T.upper ? word.toUpperCase() : word, F = T.fonts;
+    var loads = [[F.q, q], [F.w, wtext], [F.word, shown], [F.eb, T.ebQ + T.ebW], [F.cta, T.cta], [F.url, T.url], [F.brand, "HiDae"]].map(function (p) {
+      return document.fonts && p[1] ? document.fonts.load(p[0], p[1]).catch(function () {}) : 0;
+    });
+    return Promise.all([loadImg(src(lastC)), loadImg(T.icon)].concat(loads)).then(function (r) {
+      var art = r[0], icon = r[1], W = 1080, H = 1920;
+      var c = document.createElement("canvas"); c.width = W; c.height = H;
+      var x = c.getContext("2d");
+      x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, W, H);
+      x.font = F.q; var qLines = showQ ? bwrap(x, q, 860, 3) : [];
+      x.font = F.w; var wLines = showW ? wrap(x, wtext, 780, 4) : [];
+      var qH = showQ ? 52 + qLines.length * 66 : 0, wH = wLines.length * 62;
+      var gapQ = showQ ? 60 : 0, gapW = showW ? 64 : 0, kwOver = 70, kwH = 180;
+      var top = 250, bottom = H - 310, fixed = qH + gapQ + (kwH - kwOver) + gapW + wH;
+      var ch = Math.max(560, Math.min(940, bottom - top - fixed)), cw = Math.round(ch * 480 / 637);
+      var y = top + Math.max(0, (bottom - top - fixed - ch) / 2);
+      var cy = y + qH + gapQ + ch / 2, g = x.createRadialGradient(W / 2, cy, 0, W / 2, cy, 860);
+      g.addColorStop(0, "rgba(247,205,133,.55)"); g.addColorStop(.55, "rgba(254,245,230,.6)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      /* brand */
+      x.font = F.brand; spaced(x, 0); x.fillStyle = "#0E0E0E"; x.textBaseline = "middle"; x.textAlign = "left";
+      var bw = x.measureText("HiDae").width, bx = (W - 68 - 18 - bw) / 2;
+      x.save(); rr(x, bx, 108, 68, 68, 16); x.clip(); x.drawImage(icon, bx, 108, 68, 68); x.restore(); x.fillText("HiDae", bx + 86, 144);
+      x.textBaseline = "alphabetic"; x.textAlign = "center";
+      /* question */
+      if (showQ) {
+        x.font = F.eb; spaced(x, 5); x.fillStyle = "#D39914"; x.fillText(T.ebQ, W / 2, y + 26); spaced(x, 0);
+        x.font = F.q; x.fillStyle = "#0E0E0E";
+        qLines.forEach(function (l, i) { x.fillText(l, W / 2, y + 102 + i * 66); });
+        y += qH + gapQ;
+      }
+      /* picture card in a white frame */
+      var fx = (W - cw) / 2 - 16;
+      x.save(); x.shadowColor = "rgba(0,0,0,.12)"; x.shadowBlur = 48; x.shadowOffsetY = 18;
+      rr(x, fx, y - 16, cw + 32, ch + 32, 40); x.fillStyle = "#FFFFFF"; x.fill(); x.restore();
+      x.save(); rr(x, fx + 16, y, cw, ch, 26); x.clip();
+      var s = Math.max(cw / art.width, ch / (art.height * .92)), iw = art.width * s, ih = art.height * s;
+      x.drawImage(art, (W - iw) / 2, y, iw, ih); x.restore();
+      /* word card */
+      var ky = y + ch - kwOver;
+      x.font = F.word; spaced(x, T.wsp);
+      var ww = Math.min(900, Math.max(460, x.measureText(shown).width + 130));
+      x.save(); x.shadowColor = "rgba(0,0,0,.10)"; x.shadowBlur = 40; x.shadowOffsetY = 14;
+      rr(x, (W - ww) / 2, ky, ww, kwH, 40); x.fillStyle = "#FFFFFF"; x.fill(); x.restore();
+      x.strokeStyle = "#EDE8DF"; x.lineWidth = 2; rr(x, (W - ww) / 2, ky, ww, kwH, 40); x.stroke();
+      x.font = F.eb; spaced(x, 5); x.fillStyle = "#D39914"; x.fillText(T.ebW, W / 2, ky + 62);
+      x.font = F.word; spaced(x, T.wsp); x.fillStyle = "#0E0E0E"; x.fillText(shown, W / 2, ky + 140); spaced(x, 0);
+      y = ky + kwH + gapW;
+      /* what they wrote */
+      if (showW) {
+        x.fillStyle = "#F49E0D"; x.fillRect(150, y + 4, 5, wH - 12);
+        x.font = F.w; x.fillStyle = "#0E0E0E"; x.textAlign = "left";
+        wLines.forEach(function (l, i) { x.fillText(l, 180, y + 44 + i * 62); });
+        x.textAlign = "center";
+      }
+      /* invitation */
+      x.fillStyle = "#F7CD85"; x.fillRect(W / 2 - 24, H - 262, 48, 3);
+      x.font = F.cta; x.fillStyle = "#0E0E0E"; x.fillText(T.cta, W / 2, H - 182);
+      x.font = F.url; spaced(x, 1); x.fillStyle = "#8B8B8B"; x.fillText(T.url, W / 2, H - 124); spaced(x, 0);
+      return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(); }, "image/png"); });
+    });
+  }
+  function refresh() {
+    if (lastC < 0) return;
+    var id = ++pend; blob = null;
+    render().then(function (b) {
+      if (id !== pend) return;
+      blob = b;
+      if (prev.src.indexOf("blob:") === 0) URL.revokeObjectURL(prev.src);
+      prev.src = URL.createObjectURL(b);
+    }).catch(function () {});
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(refresh, 250); }
+  function save(b) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = T.file;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    sStat.textContent = T.saved;
+  }
+  function share(b) {
+    var f = null;
+    try { f = new File([b], T.file, { type: "image/png" }); } catch (e) {}
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
+      navigator.share({ files: [f] }).catch(function (e) { if (e && e.name === "NotAllowedError") save(b); });
+    } else save(b);
+  }
+  sBtn.addEventListener("click", function () {
+    sStat.textContent = "";
+    if (blob) share(blob); else render().then(share).catch(function () { sStat.textContent = T.err; });
+  });
+  qT.addEventListener("change", later);
+  wT.addEventListener("change", later);
+  mine.addEventListener("input", function () { if (wT.checked) later(); });
   Array.prototype.forEach.call(root.querySelectorAll("[data-draw]"), function (b) { b.addEventListener("click", draw); });
   $("[data-swap]").addEventListener("click", swap);
   preload(nextC);
