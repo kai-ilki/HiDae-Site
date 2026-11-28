@@ -7,6 +7,11 @@
 - 單一檔案 `index.html`（純 HTML/CSS，沒有 build step），英文，目標用戶是歐美。
 - 以 GitHub Pages 從 `main` 分支根目錄發佈：https://kai-ilki.github.io/HiDae-Site/（大小寫有分，小寫版本會 404）
 - App 本體在另一個 repo，網站刻意獨立放在這裡。
+- **繁中版（2026-11-28 上線）**：`zh/index.html`，網址 https://kai-ilki.github.io/HiDae-Site/zh/ ，台灣＋香港的繁中社群帳號都連到這裡。
+  - 兩頁各自獨立（CSS 也各自內嵌），改版面時**兩頁都要改**。中文頁的 asset 路徑是 `../assets/`。
+  - 英文頁 `<head>` 有自動跳轉：瀏覽器語言是 zh* 且 localStorage `hidae-lang` 沒有值時，跳到 `zh/`。右上角的「中文／EN」切換會寫入 `hidae-lang`。
+  - 中文用語：用「卡」不用「牌」（手機畫面例外，照 App 原樣顯示）；不寫價格（App 商店依地區顯示新台幣／港幣）；內文用「你的 Daemon」，Aria 只在說明預設名字時出現；Daemon 不翻譯。
+  - 刪節號用「⋯⋯」，不用「……」，因為 Playfair 的「…」會貼在底線上。
 
 ## Commit 規則
 - 作者一律用：`kai-ilki <53655584+kai-ilki@users.noreply.github.com>`
