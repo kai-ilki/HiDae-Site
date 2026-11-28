@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HiDae｜映照你的內心，不預測你的未來</title>
-<meta name="description" content="HiDae 是一款心理投射卡 App。抽一張水彩圖卡、翻開一個詞，再由你命名的 Daemon 一次問你一個問題，陪你寫下去。不算命、不預測未來，可以免費開始。">
+<title>HiDae｜映照你的內心，不預測未來</title>
+<meta name="description" content="HiDae 是一款心理投射卡 App。抽一張水彩圖卡、翻開一張字卡，再由你取名的 Daemon 一次問你一個問題，陪你慢慢寫下去。不算命、不預測未來，免費就能開始。">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://kai-ilki.github.io/HiDae-Site/zh/">
 <link rel="alternate" hreflang="en" href="https://kai-ilki.github.io/HiDae-Site/">
@@ -17,15 +17,15 @@
 <meta property="og:site_name" content="HiDae">
 <meta property="og:url" content="https://kai-ilki.github.io/HiDae-Site/zh/">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="HiDae｜別再等命運安排，拿回你的人生。">
-<meta property="og:description" content="卡片不會告訴你未來，只會映照出藏在你心裡的事。心理投射卡 App，免費開始。">
+<meta property="og:title" content="HiDae｜別再等命運安排，主導你的人生。">
+<meta property="og:description" content="卡片不會告訴你未來，只會映照出你心裡真正的事。心理投射卡 App，免費開始。">
 <meta property="og:image" content="https://kai-ilki.github.io/HiDae-Site/assets/icon.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="HiDae 的 App 圖示：一顆溫暖的水彩水滴。">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="HiDae｜別再等命運安排，拿回你的人生。">
-<meta name="twitter:description" content="卡片不會告訴你未來，只會映照出藏在你心裡的事。">
+<meta name="twitter:title" content="HiDae｜別再等命運安排，主導你的人生。">
+<meta name="twitter:description" content="卡片不會告訴你未來，只會映照出你心裡真正的事。">
 <meta name="twitter:image" content="https://kai-ilki.github.io/HiDae-Site/assets/icon.png">
 
 <script>document.documentElement.classList.add("js")</script>
@@ -321,6 +321,44 @@
   .composer .ph { flex: 1; color: var(--ink-disabled); padding: 8px 0; }
   .composer .send { color: var(--ink-disabled); }
 
+  /* App 1.0.9 screens (screen map, 28 Nov 2026): Home, card flow header, the Daemon's question. */
+  .eb { font: 500 13px/19.5px var(--ui); letter-spacing: .1px; color: var(--ink-3); }
+  .eb.gold, .h-link.gold { color: var(--gold-text); }
+  .home .h-name { margin-top: 8px; font: 400 15px/23px var(--ui); color: var(--ink-3); }
+  .home .h-greet { margin-top: 6px; font: 400 27px/36px var(--display); color: var(--ink); }
+  .h-deck { position: relative; height: 240px; margin-top: 20px; }
+  .hb { position: absolute; left: 50%; top: 20px; width: 150px; height: 212px; margin-left: -75px; border-radius: 14px; background: var(--paper); border: 6px solid var(--ground); box-shadow: var(--sh-card); display: flex; align-items: center; justify-content: center; }
+  .hb.b1 { transform: translate(-40px, 12px) rotate(-9deg); }
+  .hb.b2 { transform: translate(40px, 9px) rotate(7deg); }
+  .hb img { width: 56px; height: 56px; }
+  .hb0 { z-index: 1; }
+  .home .s-btn { margin-top: 20px; }
+  .h-q { margin-top: 20px; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: center; font: 400 16px/25px var(--ui); color: var(--ink); }
+  .h-link { margin-top: 10px; text-align: center; font: 500 15px/23px var(--ui); color: var(--ink-2); }
+  .h-topics { display: flex; gap: 14px; margin: 12px -24px 0; padding: 0 24px; overflow: hidden; }
+  .h-topic { flex: 0 0 84px; display: flex; flex-direction: column; align-items: center; font: 400 13px/19.5px var(--ui); color: var(--ink-2); }
+  .h-topic.on { color: var(--ink); font-weight: 600; }
+  .h-ring { position: relative; width: 64px; height: 64px; margin-bottom: 8px; padding: 3px; border-radius: 32px; border: 1.5px solid transparent; }
+  .h-topic.on .h-ring { border-color: var(--gold); }
+  .h-ring img { width: 100%; height: 100%; border-radius: 29px; object-fit: cover; background: var(--paper); }
+  .h-topic:not(.on) .h-ring img { opacity: .45; }
+  .h-ring b { position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; border-radius: 11px; background: var(--ground); display: flex; align-items: center; justify-content: center; }
+  .h-ring b svg { width: 12px; height: 12px; }
+  .tnav { display: flex; align-items: center; height: 40px; margin: 8px 0 12px; }
+  .tnav svg { width: 18px; height: 18px; }
+  .tnav span { flex: 1; text-align: center; font: 400 15px/23px var(--ui); color: var(--ink-2); }
+  .tnav i, .tnav svg { flex: 0 0 40px; }
+  .stepbar { display: flex; gap: 4px; margin-bottom: 16px; }
+  .stepbar i { flex: 1; height: 3px; border-radius: 2px; background: var(--line); }
+  .stepbar i.on { background: var(--gold); }
+  .a-row { display: flex; justify-content: space-between; margin-top: 22px; }
+  .a-box { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 18px; font: 400 15px/23px var(--ui); color: var(--ink-2); }
+  .a-ask { display: flex; gap: 16px; margin-top: 22px; }
+  .a-ask img { width: 40px; height: 40px; flex-shrink: 0; }
+  .a-q { margin-top: 6px; font: 400 16px/25px var(--ui); color: var(--ink); }
+  .a-answer { min-height: 72px; color: var(--ink); }
+  .scr .btns { gap: 12px; }
+
   /* ---------- How a reading goes ---------- */
   .how { background: var(--ground); }
   .row { display: grid; gap: 36px; align-items: center; padding: 40px 0; }
@@ -492,7 +530,7 @@
       <img src="../assets/icon.png" alt="" width="32" height="32">
       <span class="wordmark">HiDae</span>
     </a>
-    <div class="top-acts"><a class="lang" href="../" hreflang="en" lang="en" data-lang="en">EN</a><a class="pill" href="#download">下載 App</a></div>
+    <div class="top-acts"><a class="lang" href="../" hreflang="en" lang="en" data-lang="en">EN</a><a class="pill" href="#download">立即下載</a></div>
   </div>
 </header>
 
@@ -503,8 +541,8 @@
     <div class="wrap">
       <div>
         <p class="eyebrow">心理投射卡 App</p>
-        <h1 id="hero-title"><span class="nb">別再等命運安排，</span><em>拿回你的人生。</em></h1>
-        <p class="lead">卡片不會告訴你未來，只會映照出藏在你心裡的事。抽一張水彩圖卡、找到今天的詞，讓你的 Daemon 一題一題問你，幫你聽見自己真正在想什麼。</p>
+        <h1 id="hero-title"><span class="nb">別再等命運安排，</span><em>主導你的人生。</em></h1>
+        <p class="lead">卡片不會告訴你未來，只會映照出你心裡真正的事。抽一張水彩圖卡、翻開今天的詞，讓你的 Daemon 一題一題引導你，聽見自己真正在想什麼。</p>
         <div class="stores" id="download">
           <a class="store" href="https://apps.apple.com/app/id6763971990" aria-label="在 App Store 下載 HiDae">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
@@ -515,7 +553,7 @@
             <span><small>立即下載</small><strong>Google Play</strong></span>
           </a>
         </div>
-        <p class="fine"><b>免費開始，不用註冊帳號。</b> Pro 可免費試用 7 天。</p>
+        <p class="fine"><b>免費開始，免註冊帳號。</b> Pro 可免費試用 7 天。</p>
       </div>
 
       <div class="draw" id="try">
@@ -525,7 +563,7 @@
             <span class="back b1"></span><span class="back b2"></span>
             <span class="back top"><span class="cardface">
               <span class="hold">把這個問題放在心上</span>
-              <span class="cq" data-q>我還放不下的是什麼？</span>
+              <span class="cq" data-q>我現在還放不下的是什麼？</span>
             </span></span>
           </div>
           <img class="drawdeck-daemon float" src="../assets/daemon.png" alt="" width="360" height="360">
@@ -533,10 +571,10 @@
             <button class="pill" type="button" data-draw>抽一張卡</button>
             <button class="another" type="button" data-swap>
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>
-              換一個問題
+              換一題
             </button>
           </div>
-          <p class="drawdeck-hint"><span class="jsonly">現在就試一次，不用註冊，也不會留下任何紀錄。</span><span class="nojs">把問題放在心上，再到 App 裡抽一張卡。</span></p>
+          <p class="drawdeck-hint"><span class="jsonly">現在就試抽看看，免註冊，也不會留下任何紀錄。</span><span class="nojs">把問題放在心上，再到 App 裡抽一張卡。</span></p>
         </div>
 
         <div class="result jsonly" hidden>
@@ -561,7 +599,7 @@
             <p class="r-note">在 App 裡，你可以用自己的話把這句寫完。</p>
           </div>
           <div class="r-cta">
-            <p class="r-line">你的 Daemon 正等著問你下一個問題。</p>
+            <p class="r-line">你的 Daemon 正等著問你下一題。</p>
             <button class="again" type="button" data-draw>
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>
               再抽一張
@@ -579,14 +617,14 @@
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">一次解讀怎麼進行</p>
-        <h2 id="how-title"><span class="nb">安靜幾分鐘。</span><span class="nb">一張卡。</span><span class="nb">用你自己的話。</span></h2>
-        <p>不用記規則，也不用查卡片代表什麼。你看、你感受、你寫下來，你的 Daemon 會幫你聽見自己剛剛說了什麼。</p>
+        <h2 id="how-title"><span class="nb">給自己安靜的幾分鐘。</span><span class="nb">一張卡。</span><span class="nb">用你自己的話。</span></h2>
+        <p>不用背規則，也不用查卡片代表什麼。只要看、去感受、寫下來，你的 Daemon 會幫你聽見自己剛剛說了什麼。</p>
       </div>
 
-      <!-- Row 1: Explore -->
+      <!-- Row 1: Home -->
       <div class="row">
         <div class="phone-slot">
-          <div class="phone" role="img" aria-label="HiDae 的探索畫面：選了「指引」類別，問題寫著「有個念頭在我腦中轉了好幾天。」，下方是金色的抽卡按鈕。">
+          <div class="phone" role="img" aria-label="HiDae 首頁：Aria 的問候、可以抽的牌疊、金色的抽牌按鈕、問題「有個念頭在我腦中轉了好幾天。」、「給我一個問題」，以及主題，選了「指引」。">
             <div class="screen" aria-hidden="true">
               <div class="status"><span>9:41</span><span class="island"></span><span class="sys">
                 <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
@@ -600,37 +638,27 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
                 </span>
               </div>
-              <div class="viewport"><div class="scr">
-                <div class="greet">
-                  <img src="../assets/daemon.png" alt="">
-                  <div><b>Aria</b><span>想把事情想清楚的時候，我都在。</span></div>
-                </div>
-                <p class="s-eyebrow">反思指引</p>
-                <p class="s-title" style="margin:8px 0 20px">探索</p>
-                <div class="cats">
-                  <div class="cat on"><img src="../assets/categories/guidance.jpg" alt=""><p>指引</p></div>
-                  <div class="cat locked"><img src="../assets/categories/love.jpg" alt=""><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><p>愛情</p></div>
-                  <div class="cat locked"><img src="../assets/categories/career.jpg" alt=""><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><p>事業</p></div>
-                </div>
-                <div class="qcard">
-                  <div class="qrow"><span class="s-eyebrow">深呼吸，放鬆</span><span class="rand s-body">隨機</span></div>
-                  <h4>你想問什麼？（選填）</h4>
-                  <span class="qtag"><span class="s-eyebrow">你的問題</span></span>
-                  <div class="qinput">有個念頭在我腦中轉了好幾天。</div>
-                </div>
-              </div></div>
-              <div class="pinned"><div class="s-btn primary">抽一張牌</div></div>
+              <div class="scr home">
+                <p class="h-name">Aria</p>
+                <p class="h-greet">想把事情想清楚的時候，我都在。</p>
+                <div class="h-deck"><span class="hb b1"></span><span class="hb b2"></span><span class="hb hb0"><img src="../assets/daemon.png" alt=""></span></div>
+                <div class="s-btn primary">抽一張牌</div>
+                <div class="h-q">有個念頭在我腦中轉了好幾天。</div>
+                <p class="h-link">給我一個問題</p>
+                <p class="eb" style="margin-top:24px">想談什麼</p>
+                <div class="h-topics"><span class="h-topic on"><span class="h-ring"><img src="../assets/categories/guidance.jpg" alt=""></span>指引</span><span class="h-topic"><span class="h-ring"><img src="../assets/categories/love.jpg" alt=""><b><svg viewBox="0 0 24 24" fill="none" stroke="#5B5B5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 11V7.4a5.4 5.4 0 0 1 10.8 0V11M4.5 11h15v11h-15z"/></svg></b></span>愛情</span><span class="h-topic"><span class="h-ring"><img src="../assets/categories/career.jpg" alt=""><b><svg viewBox="0 0 24 24" fill="none" stroke="#5B5B5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 11V7.4a5.4 5.4 0 0 1 10.8 0V11M4.5 11h15v11h-15z"/></svg></b></span>事業</span><span class="h-topic"><span class="h-ring"><img src="../assets/categories/family.jpg" alt=""><b><svg viewBox="0 0 24 24" fill="none" stroke="#5B5B5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 11V7.4a5.4 5.4 0 0 1 10.8 0V11M4.5 11h15v11h-15z"/></svg></b></span>家庭</span></div>
+              </div>
               <div class="switch">
-                <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z" stroke-linejoin="round"/></svg></span>
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h10.5"/></svg></span>
+                <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 9.6 12 2 9.3 9.6 2 12l7.3 2.4L12 22l2.7-7.6L22 12z"/></svg></span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9.8 5.3v13.4M4.2 2h15.6v20H4.2z"/></svg></span>
               </div>
             </div>
           </div>
         </div>
         <div class="copy">
           <p class="eyebrow">開始</p>
-          <h3>從你心裡在想的事開始。</h3>
-          <p>輸入一個問題，或點「隨機」讓 App 給你一題。選一個想聚焦的生活面向，然後抽卡。免費方案可以用「指引」，試用期間會開啟其他所有類別。</p>
+          <h3>從你心裡在意的事開始。</h3>
+          <p>輸入一個問題，或點「給我一個問題」讓 App 幫你出題。選好想聊的主題，就可以抽卡。免費版就能使用「指引」主題，試用期間則會解鎖所有主題。</p>
           <div class="cats-line" aria-label="類別">
             <span class="tag on">指引</span><span class="tag">愛情</span><span class="tag">事業</span><span class="tag">家庭</span><span class="tag">身體與健康</span>
           </div>
@@ -640,43 +668,40 @@
       <!-- Row 2: Look / Feel / Word / Write -->
       <div class="row flip">
         <div class="phone-slot">
-          <div class="phone" role="img" aria-label="抽卡流程第 1 步，共 5 步「觀察」：蝴蝶圖卡，問題是「你第一眼注意到什麼？」，有四個選項，選了「空空的繭」。">
+          <div class="phone" role="img" aria-label="單張圖像第 1 步，共 5 步「觀察」：蝴蝶圖卡，問題是「你第一眼注意到什麼？」，有四個細節可選，選了「空空的繭」。">
             <div class="screen" aria-hidden="true">
               <div class="status"><span>9:41</span><span class="island"></span><span class="sys">
                 <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
                 <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#0E0E0E" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="25" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg>
               </span></div>
+              <div class="appbar">
+                <span class="wm">HiDae</span>
+                <span class="acts">
+                  <span class="s-body">简</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+                </span>
+              </div>
               <div class="scr">
-                <div class="stitle">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-                  <span class="s-title">你的日誌</span>
-                </div>
-                <p class="s-eyebrow">第 1 步，共 5 步 · 觀察</p>
+                <div class="tnav"><svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="3.2" stroke-linecap="round"><path d="M17 2 7 12l10 10"/></svg><span>單張圖像</span><i></i></div>
+                <div class="stepbar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+                <p class="eb">觀察</p>
                 <div class="s-art flow-art"><img src="../assets/cards/beautiful-butterfly.jpg" alt=""></div>
                 <p class="s-body" style="margin-top:24px">你第一眼注意到什麼？</p>
-                <div class="chips">
-                  <span class="s-chip">張開的翅膀</span>
-                  <span class="s-chip on">空空的繭</span>
-                  <span class="s-chip">細細的觸角</span>
-                  <span class="s-chip">金色的水痕</span>
-                  <span class="s-chip">自己寫</span>
-                </div>
-                <div class="btns">
-                  <div class="s-btn primary">下一步</div>
-                  <div class="s-btn secondary">略過</div>
-                </div>
+                <div class="chips"><span class="s-chip">張開的翅膀</span><span class="s-chip on">空空的繭</span><span class="s-chip">細細的觸角</span><span class="s-chip">金色的水痕</span><span class="s-chip">自己寫</span></div>
+                <div class="btns"><div class="s-btn primary">下一步</div><p class="h-link" style="margin-top:0">略過</p></div>
               </div>
             </div>
           </div>
         </div>
         <div class="copy">
-          <p class="eyebrow">卡片</p>
+          <p class="eyebrow">抽卡</p>
           <h3>觀察、感受，找到你的詞。</h3>
-          <p>每張卡都會帶你走過同樣溫和的幾個步驟，每一步都可以略過。</p>
+          <p>每張卡都會帶你走過幾個溫和的小步驟，每一步都可以隨時略過。</p>
           <ol class="steps">
             <li>
               <span class="n">01</span><h4>觀察</h4>
-              <p>你第一眼注意到什麼？選一個細節，或自己寫。</p>
+              <p>第一眼吸引你的是什麼？選一個細節，或自己寫下來。</p>
             </li>
             <li>
               <span class="n">02</span><h4>感受</h4>
@@ -685,12 +710,12 @@
             </li>
             <li>
               <span class="n">03</span><h4>詞</h4>
-              <p>翻開一張字卡。你在畫面的哪裡看見它？圖和詞不一定要相符。</p>
+              <p>翻開一張字卡。你在畫面的哪裡看見它？圖和詞不一定要搭得上。</p>
               <div class="demo"><div class="kw"><span class="eyebrow">今天的詞</span><span class="kw-word">自由</span></div></div>
             </li>
             <li>
               <span class="n">04</span><h4>寫</h4>
-              <p>這在你現在的生活中，出現在哪裡？從這張卡專屬的開頭寫起：</p>
+              <p>這在你現在的生活裡，出現在哪個角落？從這張卡專屬的開頭寫起：</p>
               <p class="demo starter">我現在正要離開的繭是⋯⋯</p>
             </li>
           </ol>
@@ -700,40 +725,40 @@
       <!-- Row 3: Aria -->
       <div class="row">
         <div class="phone-slot">
-          <div class="phone" role="img" aria-label="第 5 步，共 5 步「Aria」：一段簡短對話。Aria 問一直說「好」是在保護什麼；使用者回答「大概是被喜歡吧。還有不用做選擇。」Aria 再問第一個想為自己選的是什麼。">
+          <div class="phone" role="img" aria-label="第 5 步，共 5 步：使用者寫下的內容、Aria 的提問「以前一直說「好」，是在保護你什麼？」、使用者的回答，以及「取得 Aria 的解讀」和「儲存到你的日誌」兩個按鈕。">
             <div class="screen" aria-hidden="true">
               <div class="status"><span>9:41</span><span class="island"></span><span class="sys">
                 <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
                 <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#0E0E0E" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="25" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg>
               </span></div>
+              <div class="appbar">
+                <span class="wm">HiDae</span>
+                <span class="acts">
+                  <span class="s-body">简</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+                </span>
+              </div>
               <div class="scr">
-                <div class="stitle">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-                  <span class="s-title">你的日誌</span>
-                </div>
-                <p class="s-eyebrow">第 5 步，共 5 步 · Aria</p>
-                <div class="summary">
-                  <div class="s-art"><img src="../assets/cards/beautiful-butterfly.jpg" alt=""></div>
-                  <p class="s-body" style="margin-top:2px">今天的詞：自由</p>
-                </div>
-                <div class="bubble ai" style="margin-top:20px">你先注意到那個空空的繭，然後寫到要離開那個總是說「好」的自己。以前一直說「好」，是在保護你什麼？</div>
-                <div class="bubble me">大概是被喜歡吧。還有不用做選擇。</div>
-                <div class="bubble ai">一個「好」字扛了好多東西。現在你要走出來了，第一個想為自己選的是什麼？</div>
-                <div class="composer">
-                  <span class="well"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="3.5" width="12" height="17" rx="2.5"/><path d="M12 9.5v5M9.5 12h5"/></svg></span>
-                  <span class="ph">寫下你的想法⋯⋯</span>
-                  <span class="send">送出</span>
-                </div>
-                <p class="s-body" style="text-align:center;margin-top:16px;color:#5B5B5B">儲存並離開</p>
+                <div class="tnav"><svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="3.2" stroke-linecap="round"><path d="M17 2 7 12l10 10"/></svg><span>單張圖像</span><i></i></div>
+                <div class="stepbar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+                <p class="eb">Aria</p>
+                <div class="summary"><div class="s-art"><img src="../assets/cards/beautiful-butterfly.jpg" alt=""></div><p class="s-body" style="margin-top:2px">今天的詞：自由</p></div>
+                <div class="a-row"><p class="eb">你寫下的</p><p class="eb gold">編輯</p></div>
+                <div class="a-box">我現在正要離開的繭，是那個累了還是一直說「好」的自己。</div>
+                <div class="a-ask"><img src="../assets/daemon.png" alt=""><div><p class="eb gold">Aria 的提問</p><p class="a-q">以前一直說「好」，是在保護你什麼？</p></div></div>
+                <div class="a-box a-answer">大概是被喜歡吧。還有不用做選擇。</div>
+                <p class="h-link gold">再問一個問題</p>
+                <div class="btns" style="margin-top:14px"><div class="s-btn primary">取得 Aria 的解讀</div><div class="s-btn secondary">儲存到你的日誌</div></div>
               </div>
             </div>
           </div>
         </div>
         <div class="copy">
           <p class="eyebrow">05 · 對話</p>
-          <h3>Daemon 讀完，然後提問。</h3>
-          <p>你的 Daemon 會讀你選的和你寫的，一次只問一個問題，想回答再回答。最後才是它的解讀，之後你可以繼續聊，也可以直接在對話裡再抽一張卡。</p>
-          <p style="margin-top:14px">它從不告訴你會發生什麼，而是幫你發現自己其實早就知道的事。</p>
+          <h3>Daemon 讀完後，接著提問。</h3>
+          <p>你的 Daemon 會讀完你選的細節和寫下的內容，一次只問一個問題，想回答再回答。最後才會給你它的解讀；結束後你可以繼續聊，也可以直接在對話裡再抽一張卡。</p>
+          <p style="margin-top:14px">它從不預測會發生什麼，而是幫你看見自己其實早就知道的事。</p>
         </div>
       </div>
     </div>
@@ -744,8 +769,8 @@
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">卡組</p>
-        <h2 id="deck-title"><span class="nb">手繪水彩卡，</span><em class="nb">沒有什麼需要解碼。</em></h2>
-        <p>每張圖都留了讓你自由想像的空間。卡片沒有標準答案，你在圖裡看見什麼，才是重點。</p>
+        <h2 id="deck-title"><span class="nb">手繪水彩卡，</span><em class="nb">不用費心解讀。</em></h2>
+        <p>每張水彩畫都留了讓你自由想像的空間。卡片沒有標準答案，你在圖裡看見什麼，才是重點。</p>
       </div>
       <ul class="deck-row" aria-label="HiDae 圖卡精選">
         <li><div class="art"><img src="../assets/cards/beautiful-butterfly.jpg" alt="一隻正從繭裡破殼而出的金色蝴蝶。" width="542" height="720" loading="lazy"></div></li>
@@ -766,14 +791,14 @@
     <div class="wrap">
       <div class="copy">
         <p class="eyebrow">不是算命</p>
-        <h2 id="mirror-title"><span class="nb">不是塔羅 App。</span><em class="nb">是一面鏡子。</em></h2>
-        <p>算命要你等好運降臨。HiDae 問的是你看到什麼、感受到什麼、下一步想怎麼做。答案一直都在你身上。</p>
+        <h2 id="mirror-title"><span class="nb">不是算命 App，</span><em class="nb">而是一面鏡子。</em></h2>
+        <p>算命要你等好運降臨；HiDae 問的是你看見什麼、感受到什麼、下一步想怎麼做。答案，一直都在你身上。</p>
       </div>
       <div class="vs" role="table" aria-label="算命與 HiDae 的比較">
         <div class="vs-row vs-h" role="row"><div role="columnheader">算命</div><div role="columnheader">HiDae</div></div>
-        <div class="vs-row" role="row"><div class="old" role="cell">卡片幫你決定</div><div class="new" role="cell">你自己決定</div></div>
+        <div class="vs-row" role="row"><div class="old" role="cell">卡片幫你決定</div><div class="new" role="cell">由你自己決定</div></div>
         <div class="vs-row" role="row"><div class="old" role="cell">預測你的未來</div><div class="new" role="cell">映照你的現在</div></div>
-        <div class="vs-row" role="row"><div class="old" role="cell">告訴你代表什麼</div><div class="new" role="cell">問你對你來說代表什麼</div></div>
+        <div class="vs-row" role="row"><div class="old" role="cell">告訴你代表什麼</div><div class="new" role="cell">問它對你<span class="nb">有什麼意義</span></div></div>
         <div class="vs-row" role="row"><div class="old" role="cell">等待好運</div><div class="new" role="cell">踏出下一步</div></div>
       </div>
     </div>
@@ -787,7 +812,7 @@
       </div>
       <div class="copy">
         <p class="eyebrow">認識你的 Daemon</p>
-        <h2 id="meet-title"><span class="nb">這是你的 Daemon，</span><span class="nb">由你替它取名。</span></h2>
+        <h2 id="meet-title"><span class="nb">這是你的 Daemon，</span><span class="nb">名字由你來取。</span></h2>
         <p>它不會告訴你事情代表什麼，而是陪你找出它們對你的意義。</p>
         <div class="namecard" aria-label="替你的 Daemon 命名（App 畫面）">
           <p class="eyebrow">為你的 Daemon 命名</p>
@@ -795,8 +820,8 @@
           <div class="chips"><span class="chip">Sol</span><span class="chip">Wren</span><span class="chip">Ash</span><span class="chip">隨機取名</span></div>
         </div>
         <ul class="meet-points">
-          <li>針對你寫的內容發問，一次一個問題。</li>
-          <li>每個問題和你的回答都留在畫面上，隨時看得到。</li>
+          <li>針對你寫的內容發問，一次只問一個問題。</li>
+          <li>每個問題和你的回答都會留在畫面上，隨時都能回看。</li>
           <li>不想取名的話，它就叫 Aria。</li>
         </ul>
         <div class="greetband" aria-label="你的 Daemon 在探索畫面上的問候">
@@ -812,9 +837,9 @@
     <div class="wrap">
       <div class="copy">
         <p class="eyebrow">從設計就重視隱私</p>
-        <h2 id="privacy-title"><span class="nb">提醒通知</span><span class="nb">不會顯示你寫的內容。</span></h2>
-        <p>可以開啟每日提醒，選早上、下午或晚上，溫和地提醒你抽一張卡。你日誌裡的內容不會出現在鎖定畫面上。</p>
-        <p>不用註冊帳號就能使用，你的紀錄只屬於你。只有在你選擇登入時，資料才會用來同步。不行銷、不發垃圾訊息。</p>
+        <h2 id="privacy-title"><span class="nb">通知不會顯示</span><span class="nb">你寫的內容。</span></h2>
+        <p>可以開啟每日提醒，自選早上、下午或晚上，溫柔提醒你抽一張卡。你寫下的內容絕不會出現在鎖定畫面上。</p>
+        <p>免註冊帳號就能用，你的紀錄只屬於你。只有在你選擇登入時，資料才會用來同步。不行銷、不發垃圾訊息。</p>
       </div>
       <div class="lock" aria-label="HiDae 每日提醒在鎖定畫面上的樣子">
         <p class="lock-time">8:00</p>
@@ -837,7 +862,7 @@
         <div>
           <p class="eyebrow">免費開始</p>
           <h2 id="final-title">答案，<br>其實早就在你心裡。</h2>
-          <p>抽卡永遠免費，還有 3 次和 Daemon 的完整解讀。Pro 免費試用 7 天，會開啟所有類別和版面，另含 75 次解讀、150 個追問。如果只想解鎖所有類別，也可以一次買斷內容通行證。</p>
+          <p>抽卡永遠免費，還附贈 3 次和 Daemon 的完整解讀。Pro 可免費試用 7 天，解鎖所有主題與版面，另含 75 次解讀與 150 個追問。如果只想解鎖所有主題，也可以一次買斷內容通行證。</p>
           <div class="stores">
             <a class="store" href="https://apps.apple.com/app/id6763971990" aria-label="在 App Store 下載 HiDae">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
@@ -892,7 +917,7 @@
 /* 試抽一張：在頁面上隨機挑一張卡和一個詞。不連網，不儲存。 */
 (function () {
   var CARDS = [["lighthouse","平靜夜海上的一座燈塔",["光束","平靜的海","倒影","小小的礁石"],"我現在一直亮著的燈是⋯⋯"],["sunrise-mountains","太陽從雪山後方升起",["升起的太陽","積雪的山峰","金色的光圈","棕色的山坡"],"現在為我升起的是⋯⋯"],["desert-flower","廣闊沙漠裡的一朵紅花",["紅花","乾燥的山丘","細細的莖","空曠的沙地"],"現在即使在這裡，仍在我心中綻放的是⋯⋯"],["sprout-concrete","從水泥裂縫中長出的綠芽",["綠葉","裂縫","灰色的水泥","黑色的線條"],"現在從我生活裂縫中長出來的是⋯⋯"],["fog-path","霧中樹林裡一條隱約的小路",["微弱的光","霧","光禿的樹","小路"],"現在我前方微弱的光是⋯⋯"],["golden-compass","在黑暗中發光的華麗金色羅盤",["指針","金色的外框","深色的背景","金色的斑點"],"現在拉著我的方向是⋯⋯"],["storm-teacup","裝著一場海上風暴的茶杯",["巨大的浪","小小的茶杯","杯子的把手","四周平靜的留白"],"我茶杯裡的風暴，現在是⋯⋯"],["paper-boat","星空下、深色水面上的一艘紙船",["白色的紙船","滿天的星星","深色的水面","小小的漣漪"],"我現在要航向的地方是⋯⋯"],["castle-snail","背著一座城堡的蝸牛",["城堡","殼","觸角","長長的身體"],"我現在背在身上的是⋯⋯"],["rope-knot","一團糾結的巨大繩結",["一圈圈的繩子","磨損的繩頭","緊緊的中心","扭轉的纖維"],"我現在解不開的結是⋯⋯"],["dove-hand","停在張開手掌上的白鴿",["白鴿","張開的手","紅色的腳","柔軟的羽毛"],"我現在輕輕捧著的是⋯⋯"],["tree-hug","在陽光下抱著巨大樹幹的女人",["巨大的樹幹","環抱的雙臂","陽光","綠色的葉子"],"我現在依靠的是⋯⋯"],["riverbanks","隔著平靜水面向彼此伸手的兩個人",["牽著的手","平靜的水面","倒影","金色的天空"],"我現在想跨過去靠近的人是⋯⋯"],["jellyfish","深海裡一隻發著微光的小水母",["發光的身體","長長的觸手","深色的海水","微小的光點"],"我現在帶著的那一點光是⋯⋯"],["moon-phases","排成一圈的月亮盈缺",["滿月","彎彎的月牙","圓圈","中間的藍色暈染"],"我現在所在的階段是⋯⋯"],["stormy-boat","暴風雨海上的一艘小船",["小小的船","巨浪","陰暗的天空","空無一物的遠方"],"現在圍繞著我的浪是⋯⋯"],["sun-kite","藍天裡一只笑臉太陽風箏",["微笑的太陽","長長的線","小小的蝴蝶結","藍色的天空"],"現在讓我飛起來的是⋯⋯"],["open-birdcage","待在打開的鳥籠裡的小鳥",["打開的門","小鳥","金色的欄杆","頂端的掛環"],"現在為我打開的門是⋯⋯"]];
-  var QUESTIONS = ["我還放不下的是什麼？", "我現在真正想要的是什麼？", "我一直在拖延什麼？", "接下來，我想把力氣花在哪裡？", "有什麼感受，是我一直不讓自己去感覺的？", "我的生活需要多一點什麼？", "有什麼事一直悄悄壓在我心上？", "我準備好放下什麼了？", "今天怎麼做，會讓自己輕鬆一點？", "其實我心裡早就知道的是什麼？", "我可以先踏出的一小步是什麼？", "有什麼事我很驕傲，卻很少說出口？"];
+  var QUESTIONS = ["我現在還放不下的是什麼？", "我現在真正想要的是什麼？", "我一直在逃避、拖延什麼？", "接下來，我想把心力放在哪裡？", "有什麼情緒，是我一直不敢去感受的？", "我的生活裡，還缺少一點什麼？", "有什麼事，一直悄悄壓在我心上？", "我準備好放下什麼了？", "今天做點什麼，會讓自己輕鬆一點？", "其實我心裡早就知道的是什麼？", "接下來，我可以先踏出哪一小步？", "有什麼事我很驕傲，卻很少說出口？"];
   var WORDS = ["平靜", "自由", "安全", "信任", "滿足", "猶豫", "渴望", "焦慮", "迷惘", "孤單", "疲憊", "後悔", "歸屬", "夢", "禮物", "鑰匙", "光", "愛情", "種子", "門", "鏡子", "面具", "時間", "牆", "遊戲", "鎖", "金錢", "奇蹟"];
   var root = document.getElementById("try");
   if (!root) return;

@@ -333,6 +333,44 @@ document.documentElement.classList.add("js");
   .composer .ph { flex: 1; color: var(--ink-disabled); padding: 8px 0; }
   .composer .send { color: var(--ink-disabled); }
 
+  /* App 1.0.9 screens (screen map, 28 Nov 2026): Home, card flow header, the Daemon's question. */
+  .eb { font: 500 13px/19.5px var(--ui); letter-spacing: .1px; color: var(--ink-3); }
+  .eb.gold, .h-link.gold { color: var(--gold-text); }
+  .home .h-name { margin-top: 8px; font: 400 15px/23px var(--ui); color: var(--ink-3); }
+  .home .h-greet { margin-top: 6px; font: 400 27px/36px var(--display); color: var(--ink); }
+  .h-deck { position: relative; height: 240px; margin-top: 20px; }
+  .hb { position: absolute; left: 50%; top: 20px; width: 150px; height: 212px; margin-left: -75px; border-radius: 14px; background: var(--paper); border: 6px solid var(--ground); box-shadow: var(--sh-card); display: flex; align-items: center; justify-content: center; }
+  .hb.b1 { transform: translate(-40px, 12px) rotate(-9deg); }
+  .hb.b2 { transform: translate(40px, 9px) rotate(7deg); }
+  .hb img { width: 56px; height: 56px; }
+  .hb0 { z-index: 1; }
+  .home .s-btn { margin-top: 20px; }
+  .h-q { margin-top: 20px; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: center; font: 400 16px/25px var(--ui); color: var(--ink); }
+  .h-link { margin-top: 10px; text-align: center; font: 500 15px/23px var(--ui); color: var(--ink-2); }
+  .h-topics { display: flex; gap: 14px; margin: 12px -24px 0; padding: 0 24px; overflow: hidden; }
+  .h-topic { flex: 0 0 84px; display: flex; flex-direction: column; align-items: center; font: 400 13px/19.5px var(--ui); color: var(--ink-2); }
+  .h-topic.on { color: var(--ink); font-weight: 600; }
+  .h-ring { position: relative; width: 64px; height: 64px; margin-bottom: 8px; padding: 3px; border-radius: 32px; border: 1.5px solid transparent; }
+  .h-topic.on .h-ring { border-color: var(--gold); }
+  .h-ring img { width: 100%; height: 100%; border-radius: 29px; object-fit: cover; background: var(--paper); }
+  .h-topic:not(.on) .h-ring img { opacity: .45; }
+  .h-ring b { position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; border-radius: 11px; background: var(--ground); display: flex; align-items: center; justify-content: center; }
+  .h-ring b svg { width: 12px; height: 12px; }
+  .tnav { display: flex; align-items: center; height: 40px; margin: 8px 0 12px; }
+  .tnav svg { width: 18px; height: 18px; }
+  .tnav span { flex: 1; text-align: center; font: 400 15px/23px var(--ui); color: var(--ink-2); }
+  .tnav i, .tnav svg { flex: 0 0 40px; }
+  .stepbar { display: flex; gap: 4px; margin-bottom: 16px; }
+  .stepbar i { flex: 1; height: 3px; border-radius: 2px; background: var(--line); }
+  .stepbar i.on { background: var(--gold); }
+  .a-row { display: flex; justify-content: space-between; margin-top: 22px; }
+  .a-box { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 18px; font: 400 15px/23px var(--ui); color: var(--ink-2); }
+  .a-ask { display: flex; gap: 16px; margin-top: 22px; }
+  .a-ask img { width: 40px; height: 40px; flex-shrink: 0; }
+  .a-q { margin-top: 6px; font: 400 16px/25px var(--ui); color: var(--ink); }
+  .a-answer { min-height: 72px; color: var(--ink); }
+  .scr .btns { gap: 12px; }
+
   /* ---------- How a reading goes ---------- */
   .how { background: var(--ground); }
   .row { display: grid; gap: 36px; align-items: center; padding: 40px 0; }
@@ -583,10 +621,10 @@ document.documentElement.classList.add("js");
         <p>No spreads to memorise and no meanings to look up. You look, you feel, you write, and your Daemon helps you hear what you just said.</p>
       </div>
 
-      <!-- Row 1: Explore -->
+      <!-- Row 1: Home -->
       <div class="row">
         <div class="phone-slot">
-          <div class="phone" role="img" aria-label="The HiDae Explore screen: the Guidance category is selected, the question reads 'A thought has been circling in my head for days.', and a gold Draw a card button sits at the bottom.">
+          <div class="phone" role="img" aria-label="The HiDae home screen: Aria's greeting, a deck to draw from, a gold Draw a card button, the question 'A thought has been circling in my head for days.', Suggest a question, and the topics, with Guidance selected.">
             <div class="screen" aria-hidden="true">
               <div class="status"><span>9:41</span><span class="island"></span><span class="sys">
                 <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
@@ -595,34 +633,24 @@ document.documentElement.classList.add("js");
               <div class="appbar">
                 <span class="wm">HiDae</span>
                 <span class="acts">
-                  <span class="s-body">EN</span>
+                  <span class="s-body">繁</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
                   <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
                 </span>
               </div>
-              <div class="viewport"><div class="scr">
-                <div class="greet">
-                  <img src="assets/daemon.png" alt="">
-                  <div><b>Aria</b><span>Here when you want to think something through.</span></div>
-                </div>
-                <p class="s-eyebrow">Reflection Guide</p>
-                <p class="s-title" style="margin:8px 0 20px">Explore</p>
-                <div class="cats">
-                  <div class="cat on"><img src="assets/categories/guidance.jpg" alt=""><p>Guidance</p></div>
-                  <div class="cat locked"><img src="assets/categories/love.jpg" alt=""><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><p>Love</p></div>
-                  <div class="cat locked"><img src="assets/categories/career.jpg" alt=""><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><p>Career</p></div>
-                </div>
-                <div class="qcard">
-                  <div class="qrow"><span class="s-eyebrow">Take a deep breath</span><span class="rand s-body">Random</span></div>
-                  <h4>What's on your mind? (Optional)</h4>
-                  <span class="qtag"><span class="s-eyebrow">What's your question?</span></span>
-                  <div class="qinput">A thought has been circling in my head for days.</div>
-                </div>
-              </div></div>
-              <div class="pinned"><div class="s-btn primary">Draw a card</div></div>
+              <div class="scr home">
+                <p class="h-name">Aria</p>
+                <p class="h-greet">Here when you want to think something through.</p>
+                <div class="h-deck"><span class="hb b1"></span><span class="hb b2"></span><span class="hb hb0"><img src="assets/daemon.png" alt=""></span></div>
+                <div class="s-btn primary">Draw a card</div>
+                <div class="h-q">A thought has been circling in my head for days.</div>
+                <p class="h-link">Suggest a question</p>
+                <p class="eb" style="margin-top:24px">What it’s about</p>
+                <div class="h-topics"><span class="h-topic on"><span class="h-ring"><img src="assets/categories/guidance.jpg" alt=""></span>Guidance</span><span class="h-topic"><span class="h-ring"><img src="assets/categories/love.jpg" alt=""><b><svg viewBox="0 0 24 24" fill="none" stroke="#5B5B5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 11V7.4a5.4 5.4 0 0 1 10.8 0V11M4.5 11h15v11h-15z"/></svg></b></span>Love</span><span class="h-topic"><span class="h-ring"><img src="assets/categories/career.jpg" alt=""><b><svg viewBox="0 0 24 24" fill="none" stroke="#5B5B5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 11V7.4a5.4 5.4 0 0 1 10.8 0V11M4.5 11h15v11h-15z"/></svg></b></span>Career</span><span class="h-topic"><span class="h-ring"><img src="assets/categories/family.jpg" alt=""><b><svg viewBox="0 0 24 24" fill="none" stroke="#5B5B5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 11V7.4a5.4 5.4 0 0 1 10.8 0V11M4.5 11h15v11h-15z"/></svg></b></span>Family</span></div>
+              </div>
               <div class="switch">
-                <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z" stroke-linejoin="round"/></svg></span>
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h10.5"/></svg></span>
+                <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 9.6 12 2 9.3 9.6 2 12l7.3 2.4L12 22l2.7-7.6L22 12z"/></svg></span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9.8 5.3v13.4M4.2 2h15.6v20H4.2z"/></svg></span>
               </div>
             </div>
           </div>
@@ -630,7 +658,7 @@ document.documentElement.classList.add("js");
         <div class="copy">
           <p class="eyebrow">Begin</p>
           <h3>Start with what's on your mind.</h3>
-          <p>Type a question, or tap Random and let the deck offer one. Choose an area of life to focus on, then draw. Guidance is open on the free plan; the trial opens the rest.</p>
+          <p>Type a question, or tap Suggest a question and let the app offer one. Choose what it’s about, then draw. Guidance is open on the free plan; the trial opens the rest.</p>
           <div class="cats-line" aria-label="Categories">
             <span class="tag on">Guidance</span><span class="tag">Love</span><span class="tag">Career</span><span class="tag">Family</span><span class="tag">Body/Health</span>
           </div>
@@ -640,31 +668,28 @@ document.documentElement.classList.add("js");
       <!-- Row 2: Look / Feel / Word / Write -->
       <div class="row flip">
         <div class="phone-slot">
-          <div class="phone" role="img" aria-label="The card flow, step 1 of 5, Look: the butterfly card with the question 'What catches your eye first?' and four options. 'The empty cocoon' is selected.">
+          <div class="phone" role="img" aria-label="Single Spark, step 1 of 5, Look: the butterfly card with the question 'What catches your eye first?' and four details to pick from. 'The empty cocoon' is selected.">
             <div class="screen" aria-hidden="true">
               <div class="status"><span>9:41</span><span class="island"></span><span class="sys">
                 <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
                 <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#0E0E0E" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="25" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg>
               </span></div>
+              <div class="appbar">
+                <span class="wm">HiDae</span>
+                <span class="acts">
+                  <span class="s-body">繁</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+                </span>
+              </div>
               <div class="scr">
-                <div class="stitle">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-                  <span class="s-title">Your Journal</span>
-                </div>
-                <p class="s-eyebrow">Step 1 of 5 · Look</p>
+                <div class="tnav"><svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="3.2" stroke-linecap="round"><path d="M17 2 7 12l10 10"/></svg><span>Single Spark</span><i></i></div>
+                <div class="stepbar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+                <p class="eb">Look</p>
                 <div class="s-art flow-art"><img src="assets/cards/beautiful-butterfly.jpg" alt=""></div>
                 <p class="s-body" style="margin-top:24px">What catches your eye first?</p>
-                <div class="chips">
-                  <span class="s-chip">The open wings</span>
-                  <span class="s-chip on">The empty cocoon</span>
-                  <span class="s-chip">The thin antennae</span>
-                  <span class="s-chip">The golden splashes</span>
-                  <span class="s-chip">Write my own</span>
-                </div>
-                <div class="btns">
-                  <div class="s-btn primary">Next</div>
-                  <div class="s-btn secondary">Skip</div>
-                </div>
+                <div class="chips"><span class="s-chip">The open wings</span><span class="s-chip on">The empty cocoon</span><span class="s-chip">The thin antennae</span><span class="s-chip">The golden splashes</span><span class="s-chip">Write my own</span></div>
+                <div class="btns"><div class="s-btn primary">Next</div><p class="h-link" style="margin-top:0">Skip</p></div>
               </div>
             </div>
           </div>
@@ -700,31 +725,31 @@ document.documentElement.classList.add("js");
       <!-- Row 3: Aria -->
       <div class="row">
         <div class="phone-slot">
-          <div class="phone" role="img" aria-label="Step 5 of 5, Aria: a short chat. Aria asks what saying yes used to keep safe; the reader answers 'Being liked, I think. And not having to choose.' Aria asks what they would like to choose first.">
+          <div class="phone" role="img" aria-label="Step 5 of 5: what the reader wrote, Aria's question 'What did saying yes use to keep safe for you?', the reader's answer, and the buttons Get Aria's reading and Save to your journal.">
             <div class="screen" aria-hidden="true">
               <div class="status"><span>9:41</span><span class="island"></span><span class="sys">
                 <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
                 <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#0E0E0E" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="25" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg>
               </span></div>
+              <div class="appbar">
+                <span class="wm">HiDae</span>
+                <span class="acts">
+                  <span class="s-body">繁</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+                </span>
+              </div>
               <div class="scr">
-                <div class="stitle">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-                  <span class="s-title">Your Journal</span>
-                </div>
-                <p class="s-eyebrow">Step 5 of 5 · Aria</p>
-                <div class="summary">
-                  <div class="s-art"><img src="assets/cards/beautiful-butterfly.jpg" alt=""></div>
-                  <p class="s-body" style="margin-top:2px">Today's word: Freedom</p>
-                </div>
-                <div class="bubble ai" style="margin-top:20px">You noticed the empty cocoon first, then wrote about leaving behind the version of you who always said yes. What did saying yes use to keep safe for you?</div>
-                <div class="bubble me">Being liked, I think. And not having to choose.</div>
-                <div class="bubble ai">That's a lot for one word to carry. Now that you're stepping out of it, what would you like to choose first?</div>
-                <div class="composer">
-                  <span class="well"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="3.5" width="12" height="17" rx="2.5"/><path d="M12 9.5v5M9.5 12h5"/></svg></span>
-                  <span class="ph">Write your thoughts…</span>
-                  <span class="send">Send</span>
-                </div>
-                <p class="s-body" style="text-align:center;margin-top:16px;color:#5B5B5B">Save and exit</p>
+                <div class="tnav"><svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="3.2" stroke-linecap="round"><path d="M17 2 7 12l10 10"/></svg><span>Single Spark</span><i></i></div>
+                <div class="stepbar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+                <p class="eb">Aria</p>
+                <div class="summary"><div class="s-art"><img src="assets/cards/beautiful-butterfly.jpg" alt=""></div><p class="s-body" style="margin-top:2px">Today’s word: Freedom</p></div>
+                <div class="a-row"><p class="eb">You wrote</p><p class="eb gold">Edit</p></div>
+                <div class="a-box">The cocoon I’m leaving behind right now is always saying yes, even when I’m tired.</div>
+                <div class="a-ask"><img src="assets/daemon.png" alt=""><div><p class="eb gold">Aria asks</p><p class="a-q">What did saying yes use to keep safe for you?</p></div></div>
+                <div class="a-box a-answer">Being liked, I think. And not having to choose.</div>
+                <p class="h-link gold">Another question</p>
+                <div class="btns" style="margin-top:14px"><div class="s-btn primary">Get Aria’s reading</div><div class="s-btn secondary">Save to your journal</div></div>
               </div>
             </div>
           </div>
