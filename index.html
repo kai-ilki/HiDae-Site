@@ -247,18 +247,25 @@ document.documentElement.classList.add("js");
   .r-mine { display: block; width: 100%; margin-top: 12px; min-height: 84px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--ground); font: 16px/1.5 var(--ui); color: var(--ink); resize: vertical; }
   .r-mine::placeholder { color: var(--ink-3); }
   .r-mine:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-tint); }
-  .share { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; padding: 18px; border-radius: var(--r-content); border: 1px solid var(--line); background: var(--ground); box-shadow: var(--sh-card); }
-  .share-prev { flex: none; width: 112px; aspect-ratio: 9 / 16; height: auto; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); box-shadow: var(--sh-float); }
+  .share { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .share-row { display: flex; align-items: center; gap: 16px; margin-top: 10px; }
+  .share-prev { flex: none; width: 84px; aspect-ratio: 9 / 16; height: auto; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); box-shadow: var(--sh-float); }
   .share-prev:not([src]) { opacity: 0; }
   .share-side { flex: 1; min-width: 0; }
   .tog { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 15px; line-height: 1.35; color: var(--ink-2); cursor: pointer; }
   .tog input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--gold); }
-  .draw .share-btn { margin-top: 10px; height: 48px; padding: 0 22px; box-shadow: var(--sh-gold); }
+  .draw .share-btn { width: 100%; justify-content: center; margin-top: 16px; height: 48px; padding: 0 22px; box-shadow: var(--sh-gold); }
   .share-btn svg { width: 18px; height: 18px; }
   .share-hint { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
   .share-status { margin-top: 4px; font-size: 13px; color: var(--gold-text); }
   .share-status:empty { display: none; }
-  @media (max-width: 380px) { .share { gap: 14px; padding: 14px; } .share-prev { width: 92px; } }
+  @media (min-width: 560px) {
+    .share-row { gap: 10px; }
+    .share-prev { width: 60px; }
+    .tog { gap: 8px; font-size: 14px; line-height: 1.3; }
+    .tog input { width: 18px; height: 18px; }
+    .tog + .tog { margin-top: 6px; }
+  }
 
   /* ---------- Section scaffolding ---------- */
   section { padding: 72px 0; }
@@ -612,21 +619,23 @@ document.documentElement.classList.add("js");
             <p class="r-q">What catches your eye first?</p>
             <ul class="r-chips" data-look aria-label="Details you might notice"></ul>
             <p class="eyebrow r-step">Write</p>
-            <p class="r-starter" data-starter></p>
-            <textarea class="r-mine" data-mine rows="3" maxlength="140" aria-label="Finish the sentence in your own words" placeholder="Finish it in your own words…"></textarea>
-            <p class="r-note">Optional. It stays on this page; nothing is saved or sent.</p>
+            <textarea class="r-mine" data-mine rows="3" maxlength="200" aria-label="Write in your own words" placeholder="Write whatever comes up…"></textarea>
+            <p class="r-note">Keep the opening, change it, or write your own. Optional. It stays on this page; nothing is saved or sent.</p>
+            <div class="share">
+              <p class="eyebrow r-step">Share</p>
+              <div class="share-row">
+                <img class="share-prev" data-share-prev alt="Preview of your share card" width="1080" height="1920">
+                <div class="share-side">
+                  <label class="tog"><input type="checkbox" data-share-q checked> Include my question</label>
+                  <label class="tog"><input type="checkbox" data-share-w> Include what I wrote</label>
+                </div>
+              </div>
+              <button class="pill share-btn" type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this card</button>
+              <p class="share-hint">Makes a 9:16 image for Stories, right on your device; nothing is uploaded. Sharing also copies the site link: in Stories, add a Link sticker and paste it, or tag @hidae.app.</p>
+              <p class="share-status" aria-live="polite" data-share-status></p>
+            </div>
           </div>
           <div class="r-cta">
-            <div class="share">
-              <img class="share-prev" data-share-prev alt="Preview of your share card" width="1080" height="1920">
-              <div class="share-side">
-                <label class="tog"><input type="checkbox" data-share-q checked> Include my question</label>
-                <label class="tog"><input type="checkbox" data-share-w> Include what I wrote</label>
-                <button class="pill share-btn" type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this card</button>
-                <p class="share-hint">Makes a 9:16 image for Stories. It's made on your device and never uploaded.</p>
-                <p class="share-status" aria-live="polite" data-share-status></p>
-              </div>
-            </div>
             <p class="r-line">Aria is waiting to ask the next question.</p>
             <button class="again" type="button" data-draw>
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>
@@ -969,14 +978,14 @@ document.documentElement.classList.add("js");
     lastC = c; lastW = w; nextC = pick(CARDS.length, c);
     flip.classList.remove("is-up"); result.classList.remove("is-up");
     (first ? Promise.resolve() : wait(450)).then(function () {
-      deck.hidden = true; result.hidden = false; root.classList.add("is-drawn"); mine.value = "";
+      deck.hidden = true; result.hidden = false; root.classList.add("is-drawn");
       $("[data-asked]").textContent = qEl.textContent;
       var q2 = $("[data-q2]"); q2.textContent = qEl.textContent; q2.className = qEl.className;
       img.src = src(c);
       img.alt = "Watercolour card: " + card[1] + ".";
       var wd = $("[data-word]"); wd.textContent = WORDS[w]; wd.className = "kw-word" + (WORDS[w].length > 10 ? " long" : WORDS[w].length > 7 ? " mid" : "");
       $("[data-look]").innerHTML = card[2].map(function (t) { return "<li>" + t + "</li>"; }).join("");
-      $("[data-starter]").textContent = card[3].replace(/\.\.\.$/, "\u2026");
+      mine.value = card[3].replace(/\s*(\.\.\.|…|⋯+)\s*$/, "") + T.join;
       $("[data-status]").textContent = "You drew a card showing " + card[1] + ". Today's word: " + WORDS[w] + ".";
       var g = $(".r-guide"); g.classList.remove("guide-in"); void g.offsetWidth; g.classList.add("guide-in");
       return (img.decode ? img.decode() : Promise.resolve()).catch(function () {});
@@ -987,7 +996,7 @@ document.documentElement.classList.add("js");
     });
   }
   /* Share card: draws a 1080x1920 image on a canvas, on the device. Nothing is uploaded. */
-  var T = {"fonts": {"q": "italic 400 50px \"Playfair Display\", Georgia, serif", "w": "italic 400 44px \"Playfair Display\", Georgia, serif", "word": "600 66px \"Playfair Display\", Georgia, serif", "eb": "700 26px \"Plus Jakarta Sans\", system-ui, sans-serif", "cta": "600 52px \"Playfair Display\", Georgia, serif", "url": "500 30px \"Plus Jakarta Sans\", system-ui, sans-serif", "brand": "700 56px \"Playfair Display\", Georgia, serif"}, "ebQ": "MY QUESTION", "ebW": "TODAY'S WORD", "upper": true, "wsp": 6, "join": " ", "ell": "…", "cta": "Draw yours in HiDae", "url": "kai-ilki.github.io/HiDae-Site", "icon": "assets/icon.png", "file": "hidae-card.png", "saved": "Image downloaded.", "err": "Couldn't make the image. Please try again."};
+  var T = {"fonts": {"q": "italic 400 50px \"Playfair Display\", Georgia, serif", "w": "italic 400 44px \"Playfair Display\", Georgia, serif", "word": "600 66px \"Playfair Display\", Georgia, serif", "eb": "700 26px \"Plus Jakarta Sans\", system-ui, sans-serif", "cta": "600 52px \"Playfair Display\", Georgia, serif", "url": "500 30px \"Plus Jakarta Sans\", system-ui, sans-serif", "brand": "700 56px \"Playfair Display\", Georgia, serif"}, "ebQ": "MY QUESTION", "ebW": "TODAY'S WORD", "upper": true, "wsp": 6, "join": " ", "ell": "…", "cta": "Draw yours in HiDae", "url": "Search \u201cHiDae\u201d on the App Store or Google Play", "ig": "Instagram @hidae.app", "icon": "assets/icon.png", "file": "hidae-card.png", "stext": "Draw your own card in HiDae: https://kai-ilki.github.io/HiDae-Site/", "link": "https://kai-ilki.github.io/HiDae-Site/", "copied": "Link copied. Add a Link sticker and paste it, or tag @hidae.app.", "saved": "Image downloaded.", "err": "Couldn't make the image. Please try again."};
   var prev = $("[data-share-prev]"), qT = $("[data-share-q]"), wT = $("[data-share-w]"), mine = $("[data-mine]"), sBtn = $("[data-share]"), sStat = $("[data-share-status]");
   var blob = null, pend = 0, timer = 0;
   var TOK = /[⺀-鿿豈-﫿︰-﹏＀-￯　-〿]|[^\s⺀-鿿豈-﫿︰-﹏＀-￯　-〿]+|\s+/g;
@@ -1021,10 +1030,10 @@ document.documentElement.classList.add("js");
   function loadImg(u) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = u; }); }
   function render() {
     var card = CARDS[lastC], word = WORDS[lastW], q = $("[data-asked]").textContent;
-    var showQ = qT.checked, txt = mine.value.replace(/\s+/g, " ").trim(), showW = wT.checked && !!txt;
-    var wtext = showW ? card[3].replace(/(\.\.\.|…|⋯+)\s*$/, "") + T.join + txt : "";
+    var showQ = qT.checked, txt = mine.value.replace(/\s+/g, " ").trim(), stem = card[3].replace(/\s*(\.\.\.|…|⋯+)\s*$/, "").trim(), showW = wT.checked && !!txt && txt !== stem;
+    var wtext = showW ? txt : "";
     var shown = T.upper ? word.toUpperCase() : word, F = T.fonts;
-    var loads = [[F.q, q], [F.w, wtext], [F.word, shown], [F.eb, T.ebQ + T.ebW], [F.cta, T.cta], [F.url, T.url], [F.brand, "HiDae"]].map(function (p) {
+    var loads = [[F.q, q], [F.w, wtext], [F.word, shown], [F.eb, T.ebQ + T.ebW], [F.cta, T.cta], [F.url, T.url + T.ig], [F.brand, "HiDae"]].map(function (p) {
       return document.fonts && p[1] ? document.fonts.load(p[0], p[1]).catch(function () {}) : 0;
     });
     return Promise.all([loadImg(src(lastC)), loadImg(T.icon)].concat(loads)).then(function (r) {
@@ -1036,7 +1045,7 @@ document.documentElement.classList.add("js");
       x.font = F.w; var wLines = showW ? wrap(x, wtext, 780, 4) : [];
       var qH = showQ ? 52 + qLines.length * 66 : 0, wH = wLines.length * 62;
       var gapQ = showQ ? 60 : 0, gapW = showW ? 64 : 0, kwOver = 70, kwH = 180;
-      var top = 250, bottom = H - 310, fixed = qH + gapQ + (kwH - kwOver) + gapW + wH;
+      var top = 250, bottom = H - 350, fixed = qH + gapQ + (kwH - kwOver) + gapW + wH;
       var ch = Math.max(560, Math.min(940, bottom - top - fixed)), cw = Math.round(ch * 480 / 637);
       var y = top + Math.max(0, (bottom - top - fixed - ch) / 2);
       var cy = y + qH + gapQ + ch / 2, g = x.createRadialGradient(W / 2, cy, 0, W / 2, cy, 860);
@@ -1079,9 +1088,10 @@ document.documentElement.classList.add("js");
         x.textAlign = "center";
       }
       /* invitation */
-      x.fillStyle = "#F7CD85"; x.fillRect(W / 2 - 24, H - 262, 48, 3);
-      x.font = F.cta; x.fillStyle = "#0E0E0E"; x.fillText(T.cta, W / 2, H - 182);
-      x.font = F.url; spaced(x, 1); x.fillStyle = "#8B8B8B"; x.fillText(T.url, W / 2, H - 124); spaced(x, 0);
+      x.fillStyle = "#F7CD85"; x.fillRect(W / 2 - 24, H - 300, 48, 3);
+      x.font = F.cta; x.fillStyle = "#0E0E0E"; x.fillText(T.cta, W / 2, H - 222);
+      x.font = F.url; spaced(x, 1); x.fillStyle = "#6B6B6B"; x.fillText(T.url, W / 2, H - 160);
+      x.fillStyle = "#8B8B8B"; x.fillText(T.ig, W / 2, H - 112); spaced(x, 0);
       return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(); }, "image/png"); });
     });
   }
@@ -1100,17 +1110,25 @@ document.documentElement.classList.add("js");
     var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = T.file;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-    sStat.textContent = T.saved;
+    sStat.textContent = T.saved + (sStat.textContent ? " " + sStat.textContent : "");
   }
   function share(b) {
     var f = null;
     try { f = new File([b], T.file, { type: "image/png" }); } catch (e) {}
-    if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
-      navigator.share({ files: [f] }).catch(function (e) { if (e && e.name === "NotAllowedError") save(b); });
+    var d = { files: [f], text: T.stext };
+    if (f && navigator.canShare && !navigator.canShare(d)) d = { files: [f] };
+    if (f && navigator.canShare && navigator.canShare(d)) {
+      navigator.share(d).catch(function (e) { if (e && e.name === "NotAllowedError") save(b); });
     } else save(b);
+  }
+  function copyLink() {
+    function done() { sStat.textContent = T.copied; }
+    function old() { var t = document.createElement("textarea"); t.value = T.link; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { if (document.execCommand("copy")) done(); } catch (e) {} t.remove(); }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(T.link).then(done, old); else old(); } catch (e) {}
   }
   sBtn.addEventListener("click", function () {
     sStat.textContent = "";
+    copyLink();
     if (blob) share(blob); else render().then(share).catch(function () { sStat.textContent = T.err; });
   });
   qT.addEventListener("change", later);
