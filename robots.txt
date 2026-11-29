@@ -1,0 +1,6 @@
+# Note: crawlers only read robots.txt at the domain root (kai-ilki.github.io/robots.txt).
+# This copy documents the intent for the HiDae site.
+User-agent: *
+Allow: /
+
+Sitemap: https://kai-ilki.github.io/HiDae-Site/sitemap.xml

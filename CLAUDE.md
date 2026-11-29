@@ -10,7 +10,9 @@
 - **繁中版（2026-11-28 上線）**：`zh/index.html`，網址 https://kai-ilki.github.io/HiDae-Site/zh/ ，台灣＋香港的繁中社群帳號都連到這裡。
   - 兩頁各自獨立（CSS 也各自內嵌），改版面時**兩頁都要改**。中文頁的 asset 路徑是 `../assets/`。
   - 英文頁 `<head>` 有自動跳轉：瀏覽器語言是 zh* 且 localStorage `hidae-lang` 沒有值時，跳到 `zh/`。右上角的「中文／EN」切換會寫入 `hidae-lang`。
-  - 中文用語：用「卡」不用「牌」（手機畫面例外，照 App 原樣顯示）；不寫價格（App 商店依地區顯示新台幣／港幣）；Aria 只在說明預設名字時出現。
+  - 中文用語：用「卡」不用「牌」（手機畫面例外，照 App 原樣顯示）；不寫價格（App 商店依地區顯示新台幣／港幣）。
+  - **任何地方都不寫「Aria」**（Kai，2026-11-29）：Aria 不屬於這個 App 的概念。英文頁一律寫「Daemon」（你自己內在的聲音／潛意識），中文頁寫「潛意識」；散文、meta、alt、JSON-LD、手機畫面都一樣（畫面上的名字改用中性寫法，例如「Your Daemon」「你的潛意識」）。
+  - SEO：兩頁的 `<head>` 各有 JSON-LD（MobileApplication、Organization、FAQPage）；FAQPage 的文字必須和頁面上 FAQ 區塊**一字不差**，改 FAQ 時兩邊一起改。`sitemap.xml` 改版時更新 lastmod。分享圖是 `assets/og.png`（英）和 `assets/og-zh.png`（中），1200×630。
   - **對中文讀者用「潛意識」，不用「Daemon」或「守護靈」**（Kai，2026-11-29）。中文讀者看不懂 Daemon；手機畫面照 App 原樣顯示時例外。
     - 理由（ASO）：台灣 App Store 的 App 名稱是「HiDae：潛意識圖卡日記」，搜「潛意識」排第 2、「心理投射」第 3、「內在小孩」第 4；搜「守護靈／守護神」只會出現手遊，而且偏靈異，和「不是算命」的定位衝突。
     - 注意：「潛意識」旁邊多是顯化、吸引力法則類 App，文案要寫「看見自己」，不要寫「心想事成」。
