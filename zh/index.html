@@ -991,7 +991,16 @@
     var open = ownBox.hidden; ownBox.hidden = !open; ownBtn.setAttribute("aria-expanded", String(open));
     if (open) ownQ.focus();
   });
-  ownQ.addEventListener("input", function () { var t = ownQ.value.replace(/\s+/g, " ").trim(); setQ(t || (lastQ >= 0 ? QUESTIONS[lastQ] : qv)); });
+  /* keep ?q= in the address bar in step with the question on the card */
+  function syncURL() {
+    try {
+      var t = ownQ.value.replace(/\s+/g, " ").trim(), v = t || (lastQ >= 0 ? String(lastQ + 1) : qv), sp = new URLSearchParams(location.search);
+      if (v) sp.set("q", v); else sp.delete("q");
+      var qs = sp.toString();
+      history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    } catch (e) {}
+  }
+  ownQ.addEventListener("input", function () { var t = ownQ.value.replace(/\s+/g, " ").trim(); setQ(t || (lastQ >= 0 ? QUESTIONS[lastQ] : qv)); syncURL(); });
   ownQ.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ownQ.blur(); draw(); } });
   stack.setAttribute("role", "button"); stack.setAttribute("tabindex", "0"); stack.setAttribute("aria-label", "抽一張卡");
   stack.addEventListener("click", function () { draw(); });
@@ -1164,7 +1173,7 @@
   wT.addEventListener("change", later);
   mine.addEventListener("input", function () { if (wT.checked) later(); });
   Array.prototype.forEach.call(root.querySelectorAll("[data-draw]"), function (b) { b.addEventListener("click", draw); });
-  $("[data-swap]").addEventListener("click", swap);
+  $("[data-swap]").addEventListener("click", function () { swap(); syncURL(); });
   preload(nextC);
 })();
 </script>
