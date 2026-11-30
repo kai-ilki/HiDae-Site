@@ -19,6 +19,13 @@
   - 中文文案先用 `zh-tw-humanizer` skill 去 AI 味，再交 Gemini 潤飾，最後對照 App 用語。
   - 刪節號用「⋯⋯」，不用「……」，因為 Playfair 的「…」會貼在底線上。
 
+## 安裝來源追蹤（2026-11-30）
+- 社群貼文和個人頁的連結帶 `?utm_source=<管道>`（例 `threads_zh`；完整連結表在 `~/Codes/innerlight/All_docx/docs/marketing/MARKETING_STRATEGY.md`）。可以和 `?q=` 並用。
+- 兩頁最底的 script 會把商店按鈕改成帶來源的連結：Google Play 加 `referrer=utm_source=<管道>&utm_medium=site&utm_campaign=site_en|site_zh`；App Store 加 `pt=<provider token>&ct=<管道>&mt=8`。沒有 `utm_source` 時來源記為 `site_en`／`site_zh`。
+- **App Store 的部分還沒啟用**：script 裡的 `APPLE_PT` 是空的（要 Kai 登入 App Store Connect 才查得到 provider token）。填入後兩頁都要改。
+- 只把管道名稱放在 sessionStorage（`hidae-src`，切換語言時保留），網站本身不向任何地方傳資料，也沒有分析工具。要加分析工具先問 Kai。
+- JSON-LD 裡的商店連結維持原樣，不要加參數。
+
 ## Commit 規則
 - 作者一律用：`kai-ilki <53655584+kai-ilki@users.noreply.github.com>`
 - 不要用 `kai@users.noreply.github.com`，那是別人的帳號（曾經因此掛錯 contributor）。

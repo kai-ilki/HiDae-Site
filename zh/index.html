@@ -1391,6 +1391,30 @@
 })();
 </script>
 <script>
+/* Install source. Links in social posts and profiles carry ?utm_source=<channel> (e.g. threads_zh, see the link table in
+   MARKETING_STRATEGY.md). The store buttons pass that channel name on: App Store as a campaign link (pt= provider token, ct= channel),
+   Google Play as referrer=utm_source... , so each store's own report can count installs per channel.
+   Only the channel name is kept (sessionStorage, this tab only, so it survives the EN / 中文 switch). This page sends nothing anywhere.
+   No utm_source = someone who came to the site directly or from search: counted as "site_zh". */
+(function () {
+  var APPLE_PT = ""; /* App Store Connect provider token (Analytics > Acquisition > Campaigns > Generate link). Empty = App Store links stay plain. */
+  var PAGE = "site_zh", src = "";
+  try {
+    src = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 30);
+    if (src) sessionStorage.setItem("hidae-src", src); else src = sessionStorage.getItem("hidae-src") || "";
+  } catch (e) {}
+  src = src || PAGE;
+  document.querySelectorAll('a[href*="apps.apple.com/app/id6763971990"], a[href*="play.google.com/store/apps/details?id=com.hermittechllc.innerlight"]').forEach(function (a) {
+    try {
+      var u = new URL(a.href);
+      if (u.hostname === "play.google.com") u.searchParams.set("referrer", "utm_source=" + src + "&utm_medium=site&utm_campaign=" + PAGE);
+      else if (APPLE_PT) { u.searchParams.set("pt", APPLE_PT); u.searchParams.set("ct", src); u.searchParams.set("mt", "8"); }
+      a.href = u.toString();
+    } catch (e) {}
+  });
+})();
+</script>
+<script>
 document.querySelectorAll("[data-lang]").forEach(function (a) { a.addEventListener("click", function () { try { localStorage.setItem("hidae-lang", a.getAttribute("data-lang")); } catch (e) {} }); });
 </script>
 </body>
