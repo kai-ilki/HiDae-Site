@@ -1398,7 +1398,7 @@ document.documentElement.classList.add("js");
    Only the channel name is kept (sessionStorage, this tab only, so it survives the EN / 中文 switch). This page sends nothing anywhere.
    No utm_source = someone who came to the site directly or from search: counted as "site_en". */
 (function () {
-  var APPLE_PT = ""; /* App Store Connect provider token (Analytics > Acquisition > Campaigns > Generate link). Empty = App Store links stay plain. */
+  var APPLE_PT = "127674833"; /* App Store Connect provider token (Analytics > Acquisition > Campaigns > Generate a Campaign Link). Empty = App Store links stay plain. */
   var PAGE = "site_en", src = "";
   try {
     src = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 30);
@@ -1409,7 +1409,7 @@ document.documentElement.classList.add("js");
     try {
       var u = new URL(a.href);
       if (u.hostname === "play.google.com") u.searchParams.set("referrer", "utm_source=" + src + "&utm_medium=site&utm_campaign=" + PAGE);
-      else if (APPLE_PT) { u.searchParams.set("pt", APPLE_PT); u.searchParams.set("ct", src); u.searchParams.set("mt", "8"); }
+      else if (APPLE_PT) { u.pathname = "/app/apple-store/id6763971990"; u.searchParams.set("pt", APPLE_PT); u.searchParams.set("ct", src); u.searchParams.set("mt", "8"); } /* same shape as the link App Store Connect generates */
       a.href = u.toString();
     } catch (e) {}
   });
