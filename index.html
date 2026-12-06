@@ -1266,7 +1266,7 @@ document.documentElement.classList.add("js");
     });
   }
   /* Share card: draws a 1080x1920 image on a canvas, on the device. Nothing is uploaded. */
-  var T = {"fonts": {"q": "italic 400 50px \"Playfair Display\", Georgia, serif", "w": "italic 400 44px \"Playfair Display\", Georgia, serif", "word": "600 66px \"Playfair Display\", Georgia, serif", "eb": "700 26px \"Plus Jakarta Sans\", system-ui, sans-serif", "cta": "600 52px \"Playfair Display\", Georgia, serif", "url": "500 30px \"Plus Jakarta Sans\", system-ui, sans-serif", "brand": "700 56px \"Playfair Display\", Georgia, serif"}, "ebQ": "MY QUESTION", "ebW": "TODAY'S WORD", "upper": true, "wsp": 6, "join": " ", "ell": "…", "cta": "Draw yours in HiDae", "url": "Search \u201cHiDae\u201d on the App Store or Google Play", "ig": "Instagram @hidae.app", "icon": "assets/icon.png", "file": "hidae-card.png", "stext": "Draw your own card in HiDae: https://kai-ilki.github.io/HiDae-Site/", "link": "https://kai-ilki.github.io/HiDae-Site/", "copied": "Link copied. Add a Link sticker and paste it, or tag @hidae.app.", "saved": "Image downloaded.", "err": "Couldn't make the image. Please try again."};
+  var T = {"fonts": {"q": "italic 400 50px \"Playfair Display\", Georgia, serif", "w": "italic 400 44px \"Playfair Display\", Georgia, serif", "word": "600 66px \"Playfair Display\", Georgia, serif", "eb": "700 26px \"Plus Jakarta Sans\", system-ui, sans-serif", "cta": "600 52px \"Playfair Display\", Georgia, serif", "url": "500 30px \"Plus Jakarta Sans\", system-ui, sans-serif", "brand": "700 56px \"Playfair Display\", Georgia, serif"}, "ebQ": "MY QUESTION", "ebW": "TODAY'S WORD", "upper": true, "wsp": 6, "join": " ", "ell": "…", "cta": "Draw yours in HiDae", "url": "Search “HiDae” on the App Store or Google Play", "ig": "Instagram @hidae.app", "icon": "assets/icon.png", "file": "hidae-card.png", "stext": "Draw your own card in HiDae: https://kai-ilki.github.io/HiDae-Site/", "link": "https://kai-ilki.github.io/HiDae-Site/", "copied": "Link copied. Add a Link sticker and paste it, or tag @hidae.app.", "saved": "Image downloaded.", "err": "Couldn't make the image. Please try again.", "ctaQ": "Same question. What would you draw?", "src": "share_en"};
   var prev = $("[data-share-prev]"), qT = $("[data-share-q]"), wT = $("[data-share-w]"), mine = $("[data-mine]"), sBtn = $("[data-share]"), sStat = $("[data-share-status]");
   var blob = null, pend = 0, timer = 0;
   var TOK = /[⺀-鿿豈-﫿︰-﹏＀-￯　-〿]|[^\s⺀-鿿豈-﫿︰-﹏＀-￯　-〿]+|\s+/g;
@@ -1303,7 +1303,7 @@ document.documentElement.classList.add("js");
     var showQ = qT.checked, txt = mine.value.replace(/\s+/g, " ").trim(), stem = card[3].replace(/\s*(\.\.\.|…|⋯+)\s*$/, "").trim(), showW = wT.checked && !!txt && txt !== stem;
     var wtext = showW ? txt : "";
     var shown = T.upper ? word.toUpperCase() : word, F = T.fonts;
-    var loads = [[F.q, q], [F.w, wtext], [F.word, shown], [F.eb, T.ebQ + T.ebW], [F.cta, T.cta], [F.url, T.url + T.ig], [F.brand, "HiDae"]].map(function (p) {
+    var loads = [[F.q, q], [F.w, wtext], [F.word, shown], [F.eb, T.ebQ + T.ebW], [F.cta, T.cta + T.ctaQ], [F.url, T.url + T.ig], [F.brand, "HiDae"]].map(function (p) {
       return document.fonts && p[1] ? document.fonts.load(p[0], p[1]).catch(function () {}) : 0;
     });
     return Promise.all([loadImg(src(lastC)), loadImg(T.icon)].concat(loads)).then(function (r) {
@@ -1359,7 +1359,7 @@ document.documentElement.classList.add("js");
       }
       /* invitation */
       x.fillStyle = "#F7CD85"; x.fillRect(W / 2 - 24, H - 300, 48, 3);
-      x.font = F.cta; x.fillStyle = "#0E0E0E"; x.fillText(T.cta, W / 2, H - 222);
+      x.font = F.cta; x.fillStyle = "#0E0E0E"; x.fillText(showQ ? T.ctaQ : T.cta, W / 2, H - 222);
       x.font = F.url; spaced(x, 1); x.fillStyle = "#6B6B6B"; x.fillText(T.url, W / 2, H - 160);
       x.fillStyle = "#8B8B8B"; x.fillText(T.ig, W / 2, H - 112); spaced(x, 0);
       return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(); }, "image/png"); });
@@ -1382,10 +1382,15 @@ document.documentElement.classList.add("js");
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     sStat.textContent = T.saved + (sStat.textContent ? " " + sStat.textContent : "");
   }
+  /* Link that opens the same question for a friend (only when the question is on the card), tagged as a share. */
+  function shareLink() {
+    var q = $("[data-asked]").textContent.trim(), u = T.link + "?utm_source=" + T.src;
+    return qT.checked && q ? u + "&q=" + encodeURIComponent(q) : u;
+  }
   function share(b) {
     var f = null;
     try { f = new File([b], T.file, { type: "image/png" }); } catch (e) {}
-    var d = { files: [f], text: T.stext };
+    var d = { files: [f], text: T.stext.replace(T.link, shareLink()) };
     if (f && navigator.canShare && !navigator.canShare(d)) d = { files: [f] };
     if (f && navigator.canShare && navigator.canShare(d)) {
       navigator.share(d).catch(function (e) { if (e && e.name === "NotAllowedError") save(b); });
@@ -1393,8 +1398,8 @@ document.documentElement.classList.add("js");
   }
   function copyLink() {
     function done() { sStat.textContent = T.copied; }
-    function old() { var t = document.createElement("textarea"); t.value = T.link; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { if (document.execCommand("copy")) done(); } catch (e) {} t.remove(); }
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(T.link).then(done, old); else old(); } catch (e) {}
+    function old() { var t = document.createElement("textarea"); t.value = shareLink(); t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { if (document.execCommand("copy")) done(); } catch (e) {} t.remove(); }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareLink()).then(done, old); else old(); } catch (e) {}
   }
   sBtn.addEventListener("click", function () {
     sStat.textContent = "";
