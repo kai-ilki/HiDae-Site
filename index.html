@@ -376,6 +376,10 @@ document.documentElement.classList.add("js");
   .r-more-list { margin: 10px 0 4px 1.1em; font-size: 15px; color: var(--ink-2); }
   .r-more-list li { margin-top: 6px; }
   .r-more .stores { margin-top: 16px; }
+  .r-more .r-go { height: 52px; padding: 0 28px; margin-top: 16px; }
+  .r-more .r-code { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+  .r-more .r-code b { font: 700 17px/1 var(--ui); letter-spacing: .18em; color: var(--ink); margin-left: 6px; }
+  .r-more .r-code-hint { margin-top: 4px; font-size: 13px; color: var(--ink-3, var(--ink-2)); }
   .again:hover { text-decoration: underline; text-underline-offset: 3px; }
   .guide-in { animation: rise .45s ease both; }
   @keyframes rise { from { opacity: 0; translate: 0 10px; } }
@@ -815,7 +819,11 @@ document.documentElement.classList.add("js");
               <li>It reads what you wrote and asks one question at a time, so you notice what you missed.</li>
               <li>It ends with a short reading and one small step you can take today.</li>
             </ul>
-            <p>Take the same question into the app and draw again. Free to start, no account needed.</p>
+            <p>Continue with this card in the app: same picture, same word, same question. Free to start, no account needed.</p>
+            <button class="pill r-go" type="button" data-continue>Continue in the app</button>
+            <p class="r-code">Card code <b data-code></b></p>
+            <p class="r-code-hint">The button copies your card on this device only; nothing is sent. If the card doesn't show up in the app, tap &ldquo;Drew a card on the HiDae site?&rdquo; on the first screen and type this code.</p>
+            <p class="share-status" aria-live="polite" data-continue-status></p>
             <div class="stores">
           <a class="store" href="https://apps.apple.com/app/id6763971990" aria-label="Download HiDae on the App Store">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
@@ -1253,6 +1261,7 @@ document.documentElement.classList.add("js");
       var q2 = $("[data-q2]"); q2.textContent = qEl.textContent; q2.className = qEl.className;
       img.src = src(c);
       img.alt = "Watercolour card: " + card[1] + ".";
+      $("[data-code]").textContent = codeFor(c, w);
       var wd = $("[data-word]"); wd.textContent = WORDS[w]; wd.className = "kw-word" + (WORDS[w].length > 10 ? " long" : WORDS[w].length > 7 ? " mid" : "");
       $("[data-look]").innerHTML = card[2].map(function (t) { return "<li>" + t + "</li>"; }).join("");
       mine.value = card[3].replace(/\s*(\.\.\.|…|⋯+)\s*$/, "") + T.join;
@@ -1419,6 +1428,52 @@ document.documentElement.classList.add("js");
     ownBox.hidden = false; ownBtn.setAttribute("aria-expanded", "true");
     deck.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     try { ownQ.focus({ preventScroll: true }); } catch (e) { ownQ.focus(); }
+  });
+  /* Continue in the app (6 Dec 2026): the same card opens the app's first session (app: features/webDraw/webDraw.ts).
+     Card code = card index + word index + check character, the app's rule. CARDS and WORDS may only be APPENDED to:
+     reordering them would make old codes open another card. Nothing is sent: the card is copied to this device's
+     clipboard as innerlight://draw?c=&q=&n= (the app reads it only when the reader taps Paste), and the Google Play
+     button also carries the code and question in its install referrer (never what they wrote). */
+  var CODE_ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ", cStat = $("[data-continue-status]");
+  function codeFor(c, w) { return CODE_ABC[c] + CODE_ABC[w] + CODE_ABC[(c * 7 + w * 3 + 5) % 32]; }
+  function asked() { return $("[data-asked]").textContent.replace(/\s+/g, " ").trim(); }
+  function cardLink() {
+    return "innerlight://draw?c=" + codeFor(lastC, lastW) + "&q=" + encodeURIComponent(asked().slice(0, 200)) +
+      "&n=" + encodeURIComponent(mine.value.replace(/\s+/g, " ").trim().slice(0, 200));
+  }
+  function copyText(t) {
+    return new Promise(function (ok) {
+      function old() { var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); ok(); }
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, old); else old(); } catch (e) { old(); }
+    });
+  }
+  function storeHref(a) {
+    try {
+      var u = new URL(a.href);
+      if (u.hostname === "play.google.com") {
+        var r = (u.searchParams.get("referrer") || "").split("&").filter(function (p) { return p && !/^hdq?=/.test(p); });
+        r.push("hd=" + codeFor(lastC, lastW), "hdq=" + encodeURIComponent(asked().slice(0, 120)));
+        u.searchParams.set("referrer", r.join("&"));
+      }
+      return u.toString();
+    } catch (e) { return a.href; }
+  }
+  /* copy first, then open the store (a short wait in case the clipboard never answers) */
+  function goStore(a) {
+    var href = storeHref(a), went = false;
+    function go() { if (!went) { went = true; location.href = href; } }
+    setTimeout(go, 700);
+    copyText(cardLink()).then(go);
+  }
+  var moreStores = root.querySelectorAll(".r-more .stores a.store");
+  Array.prototype.forEach.call(moreStores, function (a) { a.addEventListener("click", function (e) { if (lastC < 0) return; e.preventDefault(); goStore(a); }); });
+  $("[data-continue]").addEventListener("click", function () {
+    if (lastC < 0) return;
+    var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var want = ios ? "apps.apple.com" : /Android/i.test(ua) ? "play.google.com" : "";
+    var a = want && Array.prototype.filter.call(moreStores, function (x) { return x.href.indexOf(want) >= 0; })[0];
+    if (a) { goStore(a); return; }
+    copyText(cardLink()).then(function () { cStat.textContent = "Card copied. Install HiDae on your phone, then type the card code on its first screen."; });
   });
   preload(nextC);
 })();
