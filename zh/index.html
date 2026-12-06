@@ -364,6 +364,8 @@
   .r-more-list li { margin-top: 6px; }
   .r-more .stores { margin-top: 16px; }
   .r-more .r-go { height: 52px; padding: 0 28px; margin-top: 16px; }
+  .r-more .r-open { margin-top: 12px; font-size: 14px; }
+  .r-more .r-open a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
   .r-more .r-code { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
   .r-more .r-code b { font: 700 17px/1 var(--ui); letter-spacing: .18em; color: var(--ink); margin-left: 6px; }
   .r-more .r-code-hint { margin-top: 4px; font-size: 13px; color: var(--ink-3, var(--ink-2)); }
@@ -820,6 +822,7 @@
             </ul>
             <p>在 App 裡接著看這張卡：同一張圖、同一個詞、同一個問題。免費開始，免註冊帳號。</p>
             <button class="pill r-go" type="button" data-continue>在 App 接著看</button>
+            <p class="r-open"><a href="#" data-open-app>已經有 HiDae？直接在 App 打開這張卡</a></p>
             <p class="r-code">卡片碼 <b data-code></b></p>
             <p class="r-code-hint">按下按鈕只會把卡片複製在這台裝置上，不會傳到任何地方。如果 App 裡沒有出現這張卡，在第一個畫面點「在網站抽過卡？」，輸入這組卡片碼就可以。</p>
             <p class="share-status" aria-live="polite" data-continue-status></p>
@@ -1463,6 +1466,10 @@
     setTimeout(go, 700);
     copyText(cardLink()).then(go);
   }
+  /* Plan B: readers who already have the app open the same card directly (custom scheme; on a phone without
+     the app the browser shows an error, so this stays a small secondary link). Built on tap so it carries
+     what they wrote by then. */
+  $("[data-open-app]").addEventListener("click", function (e) { e.preventDefault(); if (lastC >= 0) location.href = cardLink(); });
   var moreStores = root.querySelectorAll(".r-more .stores a.store");
   Array.prototype.forEach.call(moreStores, function (a) { a.addEventListener("click", function (e) { if (lastC < 0) return; e.preventDefault(); goStore(a); }); });
   $("[data-continue]").addEventListener("click", function () {

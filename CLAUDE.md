@@ -26,8 +26,9 @@
 - 只把管道名稱放在 sessionStorage（`hidae-src`，切換語言時保留），網站本身不向任何地方傳資料，也沒有分析工具。要加分析工具先問 Kai。
 - JSON-LD 裡的商店連結維持原樣，不要加參數。
 
-## 網站卡帶進 App（2026-12-06，方案 A）
+## 網站卡帶進 App（2026-12-06，方案 A＋B）
 - 「想再看深一點」區塊的「在 App 接著看」按鈕和兩個商店按鈕：先把卡片複製到剪貼簿（`innerlight://draw?c=<卡片碼>&q=<問題>&n=<寫的話>`），再開商店。Google Play 的 referrer 另外加 `hd=<卡片碼>&hdq=<問題>`（不帶寫的話）。電腦上只複製、顯示提示。網站本身仍然不傳任何資料。
+- 方案 B：「已經有 HiDae？直接在 App 打開這張卡」小字連結，點下去開同一個 `innerlight://draw?...`，已安裝的人直接在 App 用這張卡開始解讀。沒裝 App 時瀏覽器會顯示打不開，所以不要把它做成主按鈕。
 - 卡片碼 3 碼＝卡片序號＋詞序號＋檢查碼（`codeFor`），規則和 App 的 `Mobile_app/features/webDraw/webDraw.ts` 相同。**`CARDS`、`WORDS` 只能往後加，不能改順序或刪除**，否則舊卡片碼會對到別張卡；要加卡時兩頁和 App 的 `SITE_CARDS`／`SITE_WORDS` 一起加，而且那張圖要在 App 的卡組裡。
 - App 端要等含 `features/webDraw` 的新 build 上架才有這個功能；App 上架前不要推送這個網站改動，否則提示文字指向 App 裡還不存在的入口。
 

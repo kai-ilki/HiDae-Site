@@ -377,6 +377,8 @@ document.documentElement.classList.add("js");
   .r-more-list li { margin-top: 6px; }
   .r-more .stores { margin-top: 16px; }
   .r-more .r-go { height: 52px; padding: 0 28px; margin-top: 16px; }
+  .r-more .r-open { margin-top: 12px; font-size: 14px; }
+  .r-more .r-open a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
   .r-more .r-code { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
   .r-more .r-code b { font: 700 17px/1 var(--ui); letter-spacing: .18em; color: var(--ink); margin-left: 6px; }
   .r-more .r-code-hint { margin-top: 4px; font-size: 13px; color: var(--ink-3, var(--ink-2)); }
@@ -821,6 +823,7 @@ document.documentElement.classList.add("js");
             </ul>
             <p>Continue with this card in the app: same picture, same word, same question. Free to start, no account needed.</p>
             <button class="pill r-go" type="button" data-continue>Continue in the app</button>
+            <p class="r-open"><a href="#" data-open-app>Already have HiDae? Open this card in the app</a></p>
             <p class="r-code">Card code <b data-code></b></p>
             <p class="r-code-hint">The button copies your card on this device only; nothing is sent. If the card doesn't show up in the app, tap &ldquo;Drew a card on the HiDae site?&rdquo; on the first screen and type this code.</p>
             <p class="share-status" aria-live="polite" data-continue-status></p>
@@ -1465,6 +1468,10 @@ document.documentElement.classList.add("js");
     setTimeout(go, 700);
     copyText(cardLink()).then(go);
   }
+  /* Plan B: readers who already have the app open the same card directly (custom scheme; on a phone without
+     the app the browser shows an error, so this stays a small secondary link). Built on tap so it carries
+     what they wrote by then. */
+  $("[data-open-app]").addEventListener("click", function (e) { e.preventDefault(); if (lastC >= 0) location.href = cardLink(); });
   var moreStores = root.querySelectorAll(".r-more .stores a.store");
   Array.prototype.forEach.call(moreStores, function (a) { a.addEventListener("click", function (e) { if (lastC < 0) return; e.preventDefault(); goStore(a); }); });
   $("[data-continue]").addEventListener("click", function () {
