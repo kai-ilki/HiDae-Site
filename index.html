@@ -361,6 +361,7 @@ document.documentElement.classList.add("js");
   .r-step { color: var(--ink-3); font-size: 11px; }
   .r-step + .r-q { margin-top: 6px; }
   .r-q { font-size: 16px; color: var(--ink); }
+  .r-q.r-gap { margin-bottom: 20px; }
   .r-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 22px; }
   .r-chips li { padding: 6px 12px; border-radius: var(--r-chip); border: 1px solid var(--line); background: var(--ground); font-size: 14px; line-height: 1.4; color: var(--ink-2); }
   .r-starter { margin-top: 8px; font-family: var(--display); font-style: italic; font-size: 19px; line-height: 1.4; color: var(--ink); border-left: 2px solid var(--gold); padding-left: 14px; }
@@ -796,6 +797,12 @@ document.documentElement.classList.add("js");
             <p class="eyebrow r-step">Look</p>
             <p class="r-q">What catches your eye first?</p>
             <ul class="r-chips" data-look aria-label="Details you might notice"></ul>
+            <p class="eyebrow r-step">Feel</p>
+            <p class="r-q r-gap">If you stepped into this picture, how would you feel?</p>
+            <p class="eyebrow r-step">Word</p>
+            <p class="r-q r-gap" data-wordq></p>
+            <p class="eyebrow r-step">Your question</p>
+            <p class="r-q r-gap">Imagine this picture is a scene from your life right now. Where are you in it?</p>
             <p class="eyebrow r-step">Write</p>
             <textarea class="r-mine" data-mine rows="3" maxlength="200" aria-label="Write in your own words" placeholder="Write whatever comes up…"></textarea>
             <p class="r-note">Keep the opening, change it, or write your own. Optional. It stays on this page; nothing is saved or sent.</p>
@@ -1266,6 +1273,7 @@ document.documentElement.classList.add("js");
       img.alt = "Watercolour card: " + card[1] + ".";
       $("[data-code]").textContent = codeFor(c, w);
       var wd = $("[data-word]"); wd.textContent = WORDS[w]; wd.className = "kw-word" + (WORDS[w].length > 10 ? " long" : WORDS[w].length > 7 ? " mid" : "");
+      $("[data-wordq]").textContent = "Where do you see \u201c" + WORDS[w] + "\u201d in the picture? The two don't have to match.";
       $("[data-look]").innerHTML = card[2].map(function (t) { return "<li>" + t + "</li>"; }).join("");
       mine.value = card[3].replace(/\s*(\.\.\.|…|⋯+)\s*$/, "") + T.join;
       $("[data-status]").textContent = "You drew a card showing " + card[1] + ". Today's word: " + WORDS[w] + ".";

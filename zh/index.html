@@ -348,6 +348,7 @@
   .r-step { color: var(--ink-3); font-size: 11px; }
   .r-step + .r-q { margin-top: 6px; }
   .r-q { font-size: 16px; color: var(--ink); }
+  .r-q.r-gap { margin-bottom: 20px; }
   .r-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 22px; }
   .r-chips li { padding: 6px 12px; border-radius: var(--r-chip); border: 1px solid var(--line); background: var(--ground); font-size: 14px; line-height: 1.4; color: var(--ink-2); }
   .r-starter { margin-top: 8px; font-family: var(--display); font-style: italic; font-size: 19px; line-height: 1.4; color: var(--ink); border-left: 2px solid var(--gold); padding-left: 14px; }
@@ -795,6 +796,12 @@
             <p class="eyebrow r-step">觀察</p>
             <p class="r-q">你第一眼注意到什麼？</p>
             <ul class="r-chips" data-look aria-label="你可能會注意到的細節"></ul>
+            <p class="eyebrow r-step">感受</p>
+            <p class="r-q r-gap">如果你走進這張圖裡，你會有什麼感覺？</p>
+            <p class="eyebrow r-step">詞</p>
+            <p class="r-q r-gap" data-wordq></p>
+            <p class="eyebrow r-step">回到你的問題</p>
+            <p class="r-q r-gap">把這張圖想成你現在生活裡的一個場景，你會在畫面的哪裡？</p>
             <p class="eyebrow r-step">寫</p>
             <textarea class="r-mine" data-mine rows="3" maxlength="200" aria-label="用你自己的話寫下來" placeholder="想到什麼就寫什麼⋯⋯"></textarea>
             <p class="r-note">開頭可以照用、改掉，或整句重寫；不寫也可以。內容只留在這個頁面，不會儲存，也不會傳出去。</p>
@@ -1264,6 +1271,7 @@
       img.alt = "水彩圖卡：" + card[1] + "。";
       $("[data-code]").textContent = codeFor(c, w);
       var wd = $("[data-word]"); wd.textContent = WORDS[w]; wd.className = "kw-word" + ("");
+      $("[data-wordq]").textContent = "你在畫面的哪裡看見「" + WORDS[w] + "」？圖和詞不一定要搭得上。";
       $("[data-look]").innerHTML = card[2].map(function (t) { return "<li>" + t + "</li>"; }).join("");
       mine.value = card[3].replace(/\s*(\.\.\.|…|⋯+)\s*$/, "") + T.join;
       $("[data-status]").textContent = "你抽到的卡是：" + card[1] + "。今天的詞：" + WORDS[w] + "。";
