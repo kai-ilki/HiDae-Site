@@ -348,7 +348,8 @@
   .r-step { color: var(--ink-3); font-size: 11px; }
   .r-step + .r-q { margin-top: 6px; }
   .r-q { font-size: 16px; color: var(--ink); }
-  .r-q.r-gap { margin-bottom: 20px; }
+  .r-q.r-gap, .r-note.r-gap { margin-bottom: 20px; }
+  .r-note.r-gap { margin-top: 4px; }
   .r-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 22px; }
   .r-chips li { padding: 6px 12px; border-radius: var(--r-chip); border: 1px solid var(--line); background: var(--ground); font-size: 14px; line-height: 1.4; color: var(--ink-2); }
   .r-starter { margin-top: 8px; font-family: var(--display); font-style: italic; font-size: 19px; line-height: 1.4; color: var(--ink); border-left: 2px solid var(--gold); padding-left: 14px; }
@@ -797,7 +798,8 @@
             <p class="r-q">你第一眼注意到什麼？</p>
             <ul class="r-chips" data-look aria-label="你可能會注意到的細節"></ul>
             <p class="eyebrow r-step">感受</p>
-            <p class="r-q r-gap">如果你走進這張圖裡，你會有什麼感覺？</p>
+            <p class="r-q" data-feelq>如果你走進這張圖裡，你會有什麼感覺？</p>
+            <p class="r-note r-gap">沒有對錯，第一個冒出來的感覺就好。</p>
             <p class="eyebrow r-step">詞</p>
             <p class="r-q r-gap" data-wordq></p>
             <p class="eyebrow r-step">回到你的問題</p>
@@ -1216,6 +1218,8 @@
 /* 試抽一張：在頁面上隨機挑一張卡和一個詞。不連網，不儲存。 */
 (function () {
   var CARDS = [["lighthouse","平靜夜海上的一座燈塔",["光束","平靜的海","倒影","小小的礁石"],"我現在一直亮著的燈是⋯⋯"],["sunrise-mountains","太陽從雪山後方升起",["升起的太陽","積雪的山峰","金色的光圈","棕色的山坡"],"現在為我升起的是⋯⋯"],["desert-flower","廣闊沙漠裡的一朵紅花",["紅花","乾燥的山丘","細細的莖","空曠的沙地"],"現在即使在這裡，仍在我心中綻放的是⋯⋯"],["sprout-concrete","從水泥裂縫中長出的綠芽",["綠葉","裂縫","灰色的水泥","黑色的線條"],"現在從我生活裂縫中長出來的是⋯⋯"],["fog-path","霧中樹林裡一條隱約的小路",["微弱的光","霧","光禿的樹","小路"],"現在我前方微弱的光是⋯⋯"],["golden-compass","在黑暗中發光的華麗金色羅盤",["指針","金色的外框","深色的背景","金色的斑點"],"現在拉著我的方向是⋯⋯"],["storm-teacup","裝著一場海上風暴的茶杯",["巨大的浪","小小的茶杯","杯子的把手","四周平靜的留白"],"我茶杯裡的風暴，現在是⋯⋯"],["paper-boat","星空下、深色水面上的一艘紙船",["白色的紙船","滿天的星星","深色的水面","小小的漣漪"],"我現在要航向的地方是⋯⋯"],["castle-snail","背著一座城堡的蝸牛",["城堡","殼","觸角","長長的身體"],"我現在背在身上的是⋯⋯"],["rope-knot","一團糾結的巨大繩結",["一圈圈的繩子","磨損的繩頭","緊緊的中心","扭轉的纖維"],"我現在解不開的結是⋯⋯"],["dove-hand","停在張開手掌上的白鴿",["白鴿","張開的手","紅色的腳","柔軟的羽毛"],"我現在輕輕捧著的是⋯⋯"],["tree-hug","在陽光下抱著巨大樹幹的女人",["巨大的樹幹","環抱的雙臂","陽光","綠色的葉子"],"我現在依靠的是⋯⋯"],["riverbanks","隔著平靜水面向彼此伸手的兩個人",["牽著的手","平靜的水面","倒影","金色的天空"],"我現在想跨過去靠近的人是⋯⋯"],["jellyfish","深海裡一隻發著微光的小水母",["發光的身體","長長的觸手","深色的海水","微小的光點"],"我現在帶著的那一點光是⋯⋯"],["moon-phases","排成一圈的月亮盈缺",["滿月","彎彎的月牙","圓圈","中間的藍色暈染"],"我現在所在的階段是⋯⋯"],["stormy-boat","暴風雨海上的一艘小船",["小小的船","巨浪","陰暗的天空","空無一物的遠方"],"現在圍繞著我的浪是⋯⋯"],["sun-kite","藍天裡一只笑臉太陽風箏",["微笑的太陽","長長的線","小小的蝴蝶結","藍色的天空"],"現在讓我飛起來的是⋯⋯"],["open-birdcage","待在打開的鳥籠裡的小鳥",["打開的門","小鳥","金色的欄杆","頂端的掛環"],"現在為我打開的門是⋯⋯"]];
+  /* Feel question per card: be the person or animal; for objects, just look at it (Kai, 8 Dec: "if you were the rope" reads oddly) */
+  var FEEL = {"lighthouse": "看著那座在夜裡照著海面的燈塔，你心裡有什麼感覺？", "sunrise-mountains": "如果你站在雪山上，看著太陽升起，你會有什麼感覺？", "desert-flower": "看著沙漠裡那朵紅花，你心裡有什麼感覺？", "sprout-concrete": "看著那棵從水泥裂縫裡長出來的小芽，你心裡有什麼感覺？", "fog-path": "如果你站在霧裡的那條小路上，你會有什麼感覺？", "golden-compass": "如果你在黑暗中拿著那個羅盤，你會有什麼感覺？", "storm-teacup": "如果你在那個茶杯裡，四周都是浪，你會有什麼感覺？", "paper-boat": "看著星空下、水面上那艘紙船，你心裡有什麼感覺？", "castle-snail": "如果你是那隻蝸牛，背著那座城堡，你會有什麼感覺？", "rope-knot": "看著那團繩結，你心裡有什麼感覺？", "dove-hand": "如果你是那隻白鴿，或是那隻手，你會有什麼感覺？", "tree-hug": "如果你是抱著樹的那個人，或是那棵樹，你會有什麼感覺？", "riverbanks": "如果你是隔著水、向對方伸手的其中一個人，你會有什麼感覺？", "jellyfish": "如果你是深海裡那隻發光的水母，你會有什麼感覺？", "moon-phases": "看著那一圈月亮，你心裡有什麼感覺？", "stormy-boat": "如果你在大浪裡的那艘小船上，你會有什麼感覺？", "sun-kite": "看著藍天裡那只風箏，你心裡有什麼感覺？", "open-birdcage": "如果你是門開著的籠子裡那隻小鳥，你會有什麼感覺？"};
   var QUESTIONS = ["我現在還放不下的是什麼？", "我現在真正想要的是什麼？", "我一直在逃避、拖延什麼？", "接下來，我想把心力放在哪裡？", "有什麼情緒，是我一直不敢去感受的？", "我的生活裡，還缺少一點什麼？", "有什麼事，一直悄悄壓在我心上？", "我準備好放下什麼了？", "今天做點什麼，會讓自己輕鬆一點？", "其實我心裡早就知道的是什麼？", "接下來，我可以先踏出哪一小步？", "有什麼事我很驕傲，卻很少說出口？"];
   var WORDS = ["平靜", "自由", "安全", "信任", "滿足", "猶豫", "渴望", "焦慮", "迷惘", "孤單", "疲憊", "後悔", "歸屬", "夢", "禮物", "鑰匙", "光", "愛情", "種子", "門", "鏡子", "面具", "時間", "牆", "遊戲", "鎖", "金錢", "奇蹟"];
   var root = document.getElementById("try");
@@ -1271,6 +1275,7 @@
       img.alt = "水彩圖卡：" + card[1] + "。";
       $("[data-code]").textContent = codeFor(c, w);
       var wd = $("[data-word]"); wd.textContent = WORDS[w]; wd.className = "kw-word" + ("");
+      $("[data-feelq]").textContent = FEEL[card[0]] || $("[data-feelq]").textContent;
       $("[data-wordq]").textContent = "你在畫面的哪裡看見「" + WORDS[w] + "」？圖和詞不一定要搭得上。";
       $("[data-look]").innerHTML = card[2].map(function (t) { return "<li>" + t + "</li>"; }).join("");
       mine.value = card[3].replace(/\s*(\.\.\.|…|⋯+)\s*$/, "") + T.join;
