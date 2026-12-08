@@ -380,6 +380,7 @@ document.documentElement.classList.add("js");
   .r-more .stores { margin-top: 16px; }
   .r-more .r-go { height: 52px; padding: 0 28px; margin-top: 16px; }
   .r-more .r-open { margin-top: 12px; font-size: 14px; }
+  .r-more .r-open-status a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
   .r-more .r-open a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
   .r-more .r-code { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
   .r-more .r-code b { font: 700 17px/1 var(--ui); letter-spacing: .18em; color: var(--ink); margin-left: 6px; }
@@ -833,6 +834,7 @@ document.documentElement.classList.add("js");
             <p>Continue with this card in the app: same picture, same word, same question. Free to start, no account needed.</p>
             <button class="pill r-go" type="button" data-continue>Continue in the app</button>
             <p class="r-open"><a href="#" data-open-app>Already have HiDae? Open this card in the app</a></p>
+            <p class="share-status r-open-status" aria-live="polite" data-open-status></p>
             <p class="r-code">Card code <b data-code></b></p>
             <p class="r-code-hint">The button copies your card on this device. If the card doesn't show up in the app, tap &ldquo;Drew a card on the HiDae site?&rdquo; on the first screen and type this code.</p>
             <p class="share-status" aria-live="polite" data-continue-status></p>
@@ -1487,8 +1489,9 @@ document.documentElement.classList.add("js");
      wrote by then. Without the app (Kai, 8 Dec: should go to the store):
      - Android: an intent: URL. Chrome opens the app if installed, otherwise the fallback (our Play link, with the
        card code in its referrer). No error page.
-     - iPhone: the custom scheme, then the App Store if the page is still showing 1.6 s later. Safari first shows
-       its "address is invalid" notice; only Universal Links (needs our own domain) avoid that.
+     - iPhone: the custom scheme. Safari first asks "Open in HiDae?", so we must not jump to the App Store on a
+       timer (it would beat the reader's tap, 8 Dec). If the page is still showing 2 s later, an App Store link
+       appears under it instead. Only Universal Links (needs our own domain) avoid Safari's prompts.
      The card is copied first either way, so it is waiting in the app after install. */
   $("[data-open-app]").addEventListener("click", function (e) {
     e.preventDefault(); if (lastC < 0) return;
@@ -1508,7 +1511,12 @@ document.documentElement.classList.add("js");
     function away() { left = true; }
     document.addEventListener("visibilitychange", function () { if (document.hidden) away(); }, { once: true });
     window.addEventListener("pagehide", away, { once: true });
-    setTimeout(function () { if (!left && !document.hidden) location.href = storeHref(apple); }, 1600);
+    setTimeout(function () {
+      if (left || document.hidden) return;
+      var st = $("[data-open-status]"), a = document.createElement("a");
+      a.href = storeHref(apple); a.textContent = "Get HiDae on the App Store";
+      st.textContent = "App didn't open? "; st.appendChild(a);
+    }, 2000);
   });
   Array.prototype.forEach.call(moreStores, function (a) { a.addEventListener("click", function (e) { if (lastC < 0) return; e.preventDefault(); goStore(a); }); });
   $("[data-continue]").addEventListener("click", function () {

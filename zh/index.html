@@ -367,6 +367,7 @@
   .r-more .stores { margin-top: 16px; }
   .r-more .r-go { height: 52px; padding: 0 28px; margin-top: 16px; }
   .r-more .r-open { margin-top: 12px; font-size: 14px; }
+  .r-more .r-open-status a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
   .r-more .r-open a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
   .r-more .r-code { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
   .r-more .r-code b { font: 700 17px/1 var(--ui); letter-spacing: .18em; color: var(--ink); margin-left: 6px; }
@@ -832,6 +833,7 @@
             <p>在 App 裡接著看這張卡：同一張圖、同一個詞、同一個問題。免費開始，免註冊帳號。</p>
             <button class="pill r-go" type="button" data-continue>在 App 接著看</button>
             <p class="r-open"><a href="#" data-open-app>已經有 HiDae 了？直接在 App 打開這張卡</a></p>
+            <p class="share-status r-open-status" aria-live="polite" data-open-status></p>
             <p class="r-code">卡片碼 <b data-code></b></p>
             <p class="r-code-hint">按一下按鈕就會把這張卡複製到這台裝置上。如果 App 裡沒有出現這張卡，在第一個畫面點「在網站抽過卡？」，再輸入這組卡片碼就可以了。</p>
             <p class="share-status" aria-live="polite" data-continue-status></p>
@@ -1485,8 +1487,9 @@
      wrote by then. Without the app (Kai, 8 Dec: should go to the store):
      - Android: an intent: URL. Chrome opens the app if installed, otherwise the fallback (our Play link, with the
        card code in its referrer). No error page.
-     - iPhone: the custom scheme, then the App Store if the page is still showing 1.6 s later. Safari first shows
-       its "address is invalid" notice; only Universal Links (needs our own domain) avoid that.
+     - iPhone: the custom scheme. Safari first asks "Open in HiDae?", so we must not jump to the App Store on a
+       timer (it would beat the reader's tap, 8 Dec). If the page is still showing 2 s later, an App Store link
+       appears under it instead. Only Universal Links (needs our own domain) avoid Safari's prompts.
      The card is copied first either way, so it is waiting in the app after install. */
   $("[data-open-app]").addEventListener("click", function (e) {
     e.preventDefault(); if (lastC < 0) return;
@@ -1506,7 +1509,12 @@
     function away() { left = true; }
     document.addEventListener("visibilitychange", function () { if (document.hidden) away(); }, { once: true });
     window.addEventListener("pagehide", away, { once: true });
-    setTimeout(function () { if (!left && !document.hidden) location.href = storeHref(apple); }, 1600);
+    setTimeout(function () {
+      if (left || document.hidden) return;
+      var st = $("[data-open-status]"), a = document.createElement("a");
+      a.href = storeHref(apple); a.textContent = "到 App Store 下載 HiDae";
+      st.textContent = "沒有打開 App？ "; st.appendChild(a);
+    }, 2000);
   });
   Array.prototype.forEach.call(moreStores, function (a) { a.addEventListener("click", function (e) { if (lastC < 0) return; e.preventDefault(); goStore(a); }); });
   $("[data-continue]").addEventListener("click", function () {
