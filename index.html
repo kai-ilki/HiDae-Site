@@ -1481,17 +1481,41 @@ document.documentElement.classList.add("js");
     setTimeout(go, 700);
     copyText(cardLink()).then(go);
   }
-  /* Plan B: readers who already have the app open the same card directly (custom scheme; on a phone without
-     the app the browser shows an error, so this stays a small secondary link). Built on tap so it carries
-     what they wrote by then. */
-  $("[data-open-app]").addEventListener("click", function (e) { e.preventDefault(); if (lastC >= 0) location.href = cardLink(); });
   var moreStores = root.querySelectorAll(".r-more .stores a.store");
+  function storeFor(host) { return Array.prototype.filter.call(moreStores, function (x) { return x.href.indexOf(host) >= 0; })[0]; }
+  /* Plan B: readers who already have the app open the same card directly. Built on tap so it carries what they
+     wrote by then. Without the app (Kai, 8 Dec: should go to the store):
+     - Android: an intent: URL. Chrome opens the app if installed, otherwise the fallback (our Play link, with the
+       card code in its referrer). No error page.
+     - iPhone: the custom scheme, then the App Store if the page is still showing 1.6 s later. Safari first shows
+       its "address is invalid" notice; only Universal Links (needs our own domain) avoid that.
+     The card is copied first either way, so it is waiting in the app after install. */
+  $("[data-open-app]").addEventListener("click", function (e) {
+    e.preventDefault(); if (lastC < 0) return;
+    var ua = navigator.userAgent || "", link = cardLink();
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    copyText(link);
+    if (/Android/i.test(ua)) {
+      var play = storeFor("play.google.com");
+      location.href = "intent://" + link.slice("innerlight://".length) + "#Intent;scheme=innerlight;package=com.hermittechllc.innerlight;" +
+        (play ? "S.browser_fallback_url=" + encodeURIComponent(storeHref(play)) + ";" : "") + "end";
+      return;
+    }
+    location.href = link;
+    var apple = ios && storeFor("apps.apple.com");
+    if (!apple) return;
+    var left = false;
+    function away() { left = true; }
+    document.addEventListener("visibilitychange", function () { if (document.hidden) away(); }, { once: true });
+    window.addEventListener("pagehide", away, { once: true });
+    setTimeout(function () { if (!left && !document.hidden) location.href = storeHref(apple); }, 1600);
+  });
   Array.prototype.forEach.call(moreStores, function (a) { a.addEventListener("click", function (e) { if (lastC < 0) return; e.preventDefault(); goStore(a); }); });
   $("[data-continue]").addEventListener("click", function () {
     if (lastC < 0) return;
     var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     var want = ios ? "apps.apple.com" : /Android/i.test(ua) ? "play.google.com" : "";
-    var a = want && Array.prototype.filter.call(moreStores, function (x) { return x.href.indexOf(want) >= 0; })[0];
+    var a = want && storeFor(want);
     if (a) { goStore(a); return; }
     copyText(cardLink()).then(function () { cStat.textContent = "Card copied. Install HiDae on your phone, then type the card code on its first screen."; });
   });
