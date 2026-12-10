@@ -372,6 +372,12 @@
   .r-more .r-code { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
   .r-more .r-code b { font: 700 17px/1 var(--ui); letter-spacing: .18em; color: var(--ink); margin-left: 6px; }
   .r-more .r-code-hint { margin-top: 4px; font-size: 13px; color: var(--ink-3, var(--ink-2)); }
+  .r-btns { display: grid; gap: 10px; margin-top: 16px; }
+  .r-more .r-btns .r-go { display: flex; width: 100%; margin-top: 0; padding: 0 16px; }
+  .r-more .r-go-alt { background: transparent; color: var(--gold-text); border: 2px solid var(--gold); box-shadow: none; }
+  .r-more .r-go-alt:hover { background: var(--gold-tint); }
+  .r-more .r-code span { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-3, var(--ink-2)); }
+  .r-more.is-phone .stores { display: none; }
   .again:hover { text-decoration: underline; text-underline-offset: 3px; }
   .guide-in { animation: rise .45s ease both; }
   @keyframes rise { from { opacity: 0; translate: 0 10px; } }
@@ -381,6 +387,7 @@
     .r-card { width: 100%; }
     .r-guide { margin-top: 0; }
     .r-cta, .r-more { grid-column: 1 / -1; }
+    .r-more { order: 1; } .r-cta { order: 2; } /* phones: app block right under the card (Kai, 10 Dec); wide screens: after the guide, as before */
   }
   @media (min-width: 960px) {
     .draw { max-width: 520px; }
@@ -794,6 +801,27 @@
               <span class="kw-word" data-word></span>
             </div>
           </div>
+          <div class="r-more">
+            <p class="r-more-h">看不懂這張卡？到 App 裡接著看</p>
+            <p>你的潛意識會一題一題陪你看下去。免費開始。</p>
+            <div class="r-btns">
+              <button class="pill r-go" type="button" data-continue>下載 App，接著看這張卡</button>
+              <button class="pill r-go r-go-alt" type="button" data-open-app>已經有 App？直接打開這張卡</button>
+            </div>
+            <p class="share-status r-open-status" aria-live="polite" data-open-status></p>
+            <p class="r-code">卡片碼 <b data-code></b><span>裝好 App 後，在第一個畫面輸入</span></p>
+            <p class="share-status" aria-live="polite" data-continue-status></p>
+            <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/id6763971990" aria-label="在 App Store 下載 HiDae">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+            <span><small>下載於</small><strong>App Store</strong></span>
+          </a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.hermittechllc.innerlight&amp;hl=zh_TW" aria-label="在 Google Play 下載 HiDae">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.23.25-.36.63-.36 1.12v17.16c0 .49.13.87.36 1.12l.06.05 9.62-9.62v-.23L3.66 2.25l-.06.05zm12.88 12.95-3.2-3.21v-.23l3.2-3.2.07.04 3.8 2.16c1.08.62 1.08 1.63 0 2.24l-3.8 2.16-.07.04zm-.07.04L13.13 12 3.6 21.7c.35.37.93.42 1.59.05l11.22-6.37M16.41 8.7 5.19 2.33c-.66-.37-1.24-.32-1.59.05L13.13 12l3.28-3.3z"/></svg>
+            <span><small>立即下載</small><strong>Google Play</strong></span>
+          </a>
+            </div>
+          </div>
           <div class="r-guide" tabindex="-1">
             <p class="eyebrow r-step">觀察</p>
             <p class="r-q">你第一眼注意到什麼？</p>
@@ -820,32 +848,6 @@
               <button class="pill share-btn" type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>分享這張卡</button>
               <p class="share-hint">會在你的裝置上產生一張 9:16 的圖片，不會上傳。按分享時會一併複製網站連結，發 IG 限動可以加「連結」貼紙貼上，或標記 @hidae.zh。</p>
               <p class="share-status" aria-live="polite" data-share-status></p>
-            </div>
-          </div>
-          <div class="r-more">
-            <p class="eyebrow r-step">想再看深一點</p>
-            <p class="r-more-h">看不出這張卡在說什麼？很正常。</p>
-            <p>卡片沒有標準答案，意思藏在你自己的話裡。在 HiDae App 裡，你的潛意識會陪你繼續看下去：</p>
-            <ul class="r-more-list">
-              <li>讀完你寫的話，一次只問你一題，幫你看見剛才沒注意到的地方。</li>
-              <li>最後整理成一段解讀，再給你一個今天就做得到的小行動。</li>
-            </ul>
-            <p>在 App 裡接著看這張卡：同一張圖、同一個詞、同一個問題。免費開始，免註冊帳號。</p>
-            <button class="pill r-go" type="button" data-continue>在 App 接著看</button>
-            <p class="r-open"><a href="#" data-open-app>已經有 HiDae 了？直接在 App 打開這張卡</a></p>
-            <p class="share-status r-open-status" aria-live="polite" data-open-status></p>
-            <p class="r-code">卡片碼 <b data-code></b></p>
-            <p class="r-code-hint">按一下按鈕就會把這張卡複製到這台裝置上。如果 App 裡沒有出現這張卡，在第一個畫面點「在網站抽過卡？」，再輸入這組卡片碼就可以了。</p>
-            <p class="share-status" aria-live="polite" data-continue-status></p>
-            <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/id6763971990" aria-label="在 App Store 下載 HiDae">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
-            <span><small>下載於</small><strong>App Store</strong></span>
-          </a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.hermittechllc.innerlight&amp;hl=zh_TW" aria-label="在 Google Play 下載 HiDae">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.23.25-.36.63-.36 1.12v17.16c0 .49.13.87.36 1.12l.06.05 9.62-9.62v-.23L3.66 2.25l-.06.05zm12.88 12.95-3.2-3.21v-.23l3.2-3.2.07.04 3.8 2.16c1.08.62 1.08 1.63 0 2.24l-3.8 2.16-.07.04zm-.07.04L13.13 12 3.6 21.7c.35.37.93.42 1.59.05l11.22-6.37M16.41 8.7 5.19 2.33c-.66-.37-1.24-.32-1.59.05L13.13 12l3.28-3.3z"/></svg>
-            <span><small>立即下載</small><strong>Google Play</strong></span>
-          </a>
             </div>
           </div>
           <div class="r-cta">
@@ -1491,6 +1493,10 @@
        timer (it would beat the reader's tap, 8 Dec). If the page is still showing 2 s later, an App Store link
        appears under it instead. Only Universal Links (needs our own domain) avoid Safari's prompts.
      The card is copied first either way, so it is waiting in the app after install. */
+  (function () { /* computers can't have the app: show only the download button and the store badges there (Kai, 10 Dec: fewer words) */
+    var ua = navigator.userAgent || "", phone = /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (phone) $(".r-more").classList.add("is-phone"); else $("[data-open-app]").hidden = true;
+  })();
   $("[data-open-app]").addEventListener("click", function (e) {
     e.preventDefault(); if (lastC < 0) return;
     var ua = navigator.userAgent || "", link = cardLink();
