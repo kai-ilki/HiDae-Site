@@ -5,7 +5,7 @@
 <meta name="google-site-verification" content="keqL3Yn-IAfOJuD9fAz7uZ7n8yY_ehDE6pwN2k9Z0YI" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HiDae: cards that mirror you, not your future</title>
-<meta name="description" content="HiDae is a self-reflection journal built around picture cards. Draw a watercolour card, reveal a word, write, and let your Daemon, your own inner voice, ask about your words. Not fortune-telling. Free to start.">
+<meta name="description" content="HiDae is a self-reflection journal built around picture cards. Draw a watercolor card, reveal a word, write, and let your Daemon, your own inner voice, ask about your words. Not fortune-telling. Free to start.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://kai-ilki.github.io/HiDae-Site/">
 <link rel="alternate" hreflang="en" href="https://kai-ilki.github.io/HiDae-Site/">
@@ -19,14 +19,14 @@
 <meta property="og:url" content="https://kai-ilki.github.io/HiDae-Site/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<meta property="og:title" content="HiDae: Stop waiting for fate. Reclaim your life.">
+<meta property="og:title" content="HiDae: The cage door is open. What's the first thing you feel?">
 <meta property="og:description" content="The cards don't tell the future. They mirror what's hidden inside you. A reflection card app, free to start.">
 <meta property="og:image" content="https://kai-ilki.github.io/HiDae-Site/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="HiDae: cards that mirror you, not your future. Three hand-painted watercolour cards beside the HiDae droplet.">
+<meta property="og:image:alt" content="HiDae: cards that mirror you, not your future. Three hand-painted watercolor cards beside the HiDae droplet.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HiDae: Stop waiting for fate. Reclaim your life.">
+<meta name="twitter:title" content="HiDae: The cage door is open. What's the first thing you feel?">
 <meta name="twitter:description" content="The cards don't tell the future. They mirror what's hidden inside you.">
 <meta name="twitter:image" content="https://kai-ilki.github.io/HiDae-Site/assets/og.png">
 <meta name="twitter:image:alt" content="HiDae: cards that mirror you, not your future.">
@@ -115,7 +115,7 @@
      "name": "How does a reading work?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Start with a question on your mind and draw a card. Then four short steps: Look (what catches your eye first), Feel (how you would feel inside the picture), Word (a word card turns over) and Write (where it shows up in your life right now). Every step can be skipped, and there are no streaks or scores to keep up. The deck has 130 picture cards and 88 word cards."
+      "text": "Start with something that's on your mind and draw a card. Then four short steps: Look (what catches your eye first), Feel (how you would feel inside the picture), Word (a word card turns over) and Write (where it shows up in your life right now). When you're done, your Daemon asks you one question first. Once you answer, it acknowledges how you feel, points to one thing within your control and suggests one small, concrete step. Every step can be skipped, and there are no streaks or scores to keep up. The deck has 130 picture cards and 88 word cards."
      }
     },
     {
@@ -131,7 +131,7 @@
      "name": "Is HiDae free?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, it is free to start, with no account needed. Cards are always free. A 7-day free trial of HiDae Pro opens every category and layout, and you can see the paid plans inside the app."
+      "text": "Yes, it is free to start, with no account needed. Drawing cards is always free, and the free plan includes 3 guided readings and 6 follow-up questions, with no time limit. A 7-day free trial of HiDae Pro opens every category and layout, and you can see the paid plans inside the app."
      }
     },
     {
@@ -562,6 +562,19 @@ document.documentElement.classList.add("js");
   .scr .btns { gap: 12px; }
 
   /* ---------- How a reading goes ---------- */
+  .hcard { margin: 4px 0 0; }
+  .hcard img { display: block; width: min(240px, 62vw); height: auto; border-radius: 12px; box-shadow: 0 10px 28px rgba(14,14,14,.14); transform: rotate(-2deg); }
+  .feel-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+  /* hero feeling buttons: tapping one draws the birdcage card in #try (see drawCard in the draw script) */
+  .feel-opts button { padding: 12px 22px; border-radius: var(--r-full); border: 1.5px solid var(--gold); background: #FFFFFF; font: 700 16px/1 var(--ui); color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+  .feel-opts button:hover, .feel-opts button:focus-visible { background: var(--gold); color: var(--on-accent); }
+  .feel-hint { margin: -6px 0 18px; font-size: 14px; color: var(--ink-3); }
+  .stuck-quotes { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-family: var(--display); font-size: clamp(1.4rem, 5vw, 1.9rem); line-height: 1.3; color: var(--ink); }
+  .stuck { background: var(--paper); }
+  .stuck .head { margin-bottom: 24px; }
+  .stuck .head h2 em { font-style: italic; font-weight: 400; color: var(--gold-text); }
+  .stuck-list { margin-top: 0; font-size: 1.0625rem; max-width: 34em; }
+  .stuck-note { margin-top: 24px; color: var(--ink-2); font-size: 1.0625rem; max-width: 34em; }
   .how { background: var(--ground); }
   .row { display: grid; gap: 36px; align-items: center; padding: 40px 0; }
   .row + .row { border-top: 1px solid var(--line); }
@@ -744,20 +757,17 @@ document.documentElement.classList.add("js");
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div>
-        <p class="eyebrow">A reflection card app</p>
-        <h1 id="hero-title">Stop waiting for fate. <em>Reclaim your life.</em></h1>
-        <p class="lead">The cards don't tell the future. They mirror what's hidden inside you. Draw a watercolour card, find your word, and let your Daemon ask the questions that help you hear yourself.</p>
-        <div class="stores" id="download">
-          <a class="store" href="https://apps.apple.com/app/id6763971990" aria-label="Download HiDae on the App Store">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
-            <span><small>Download on the</small><strong>App Store</strong></span>
-          </a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.hermittechllc.innerlight" aria-label="Get HiDae on Google Play">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.23.25-.36.63-.36 1.12v17.16c0 .49.13.87.36 1.12l.06.05 9.62-9.62v-.23L3.66 2.25l-.06.05zm12.88 12.95-3.2-3.21v-.23l3.2-3.2.07.04 3.8 2.16c1.08.62 1.08 1.63 0 2.24l-3.8 2.16-.07.04zm-.07.04L13.13 12 3.6 21.7c.35.37.93.42 1.59.05l11.22-6.37M16.41 8.7 5.19 2.33c-.66-.37-1.24-.32-1.59.05L13.13 12l3.28-3.3z"/></svg>
-            <span><small>Get it on</small><strong>Google Play</strong></span>
-          </a>
+        <figure class="hcard"><img src="assets/draw/open-birdcage.jpg" alt="Watercolor card: a small bird still inside a birdcage with its door open." width="480" height="637"></figure>
+        <h1 id="hero-title"><span class="nb">The cage door is open.</span> <em>What's the first thing you feel?</em></h1>
+        <div class="feel-opts" role="group" aria-label="Pick the feeling closest to yours">
+          <button type="button" data-feel="Cozy" data-card="open-birdcage">Cozy</button>
+          <button type="button" data-feel="Curious" data-card="open-birdcage">Curious</button>
+          <button type="button" data-feel="Torn" data-card="open-birdcage">Torn</button>
+          <button type="button" data-feel="Exposed" data-card="open-birdcage">Exposed</button>
         </div>
-        <p class="fine"><b>Free to start.</b> 7-day free trial of HiDae Pro.</p>
+        <p class="feel-hint jsonly">Tap the closest feeling to start with this card.</p>
+        <p class="lead">Everyone notices something different in the same card. Some see freedom. Some feel uneasy first. Whatever you see, start writing from there.</p>
+        <p class="fine"><b>Free to start. No sign-up.</b></p>
       </div>
 
       <div class="draw" id="try">
@@ -770,7 +780,7 @@ document.documentElement.classList.add("js");
               <span class="cq" data-q>What am I still holding on to?</span>
             </span></span>
           </div>
-          <img class="drawdeck-daemon float" src="assets/daemon.png" alt="Your Daemon: a warm amber watercolour droplet." width="360" height="360">
+          <img class="drawdeck-daemon float" src="assets/daemon.png" alt="Your Daemon: a warm amber watercolor droplet." width="360" height="360">
           <div class="deck-actions jsonly">
             <button class="pill" type="button" data-draw>Draw a card</button>
             <button class="another" type="button" data-swap>
@@ -830,7 +840,7 @@ document.documentElement.classList.add("js");
             <ul class="r-chips" data-look aria-label="Details you might notice"></ul>
             <p class="eyebrow r-step">Feel</p>
             <p class="r-q" data-feelq>If you stepped into this picture, how would you feel?</p>
-            <p class="r-note r-gap">No right answer. Just the first feeling that comes up.</p>
+            <p class="r-note r-gap" data-feelnote>No right answer. Just the first feeling that comes up.</p>
             <p class="eyebrow r-step">Word</p>
             <p class="r-q r-gap" data-wordq></p>
             <p class="eyebrow r-step">Your question</p>
@@ -878,13 +888,29 @@ document.documentElement.classList.add("js");
     </div>
   </div>
 
+  <!-- Stuck -->
+  <section class="stuck" aria-labelledby="stuck-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Sound familiar?</p>
+        <h2 id="stuck-title"><span class="nb">Done nothing all day,</span> <em class="nb">and still exhausted?</em></h2>
+      </div>
+      <ul class="stuck-quotes">
+        <li>&ldquo;I'm fine.&rdquo;</li>
+        <li>&ldquo;We'll see&hellip;&rdquo;</li>
+        <li>&ldquo;I'll figure it out later.&rdquo;</li>
+      </ul>
+      <p class="stuck-note">Some things sit unsaid and quietly wear you down. You don't have to figure it all out at once, and HiDae won't decide for you. It helps you get clear on the one thing in front of you, and find a small step you can take now.</p>
+    </div>
+  </section>
+
   <!-- How a reading goes -->
   <section class="how" id="how" aria-labelledby="how-title">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">How a reading goes</p>
-        <h2 id="how-title">A few quiet minutes. One card. Your own words.</h2>
-        <p>No spreads to memorise and no meanings to look up. You look, you feel, you write, and your Daemon helps you hear what you just said.</p>
+        <h2 id="how-title">Just go with <em>your first glance.</em></h2>
+        <p>No meanings to look up, and no need to write well. Start from whatever you see.</p>
       </div>
 
       <!-- Row 1: Home -->
@@ -923,7 +949,7 @@ document.documentElement.classList.add("js");
         </div>
         <div class="copy">
           <p class="eyebrow">Begin</p>
-          <h3>Start with what's on your mind.</h3>
+          <h3>Start with something that's on your mind.</h3>
           <p>Type a question, or tap Suggest a question and let the app offer one. Choose what it’s about, then draw. Guidance is open on the free plan; the trial opens the rest.</p>
           <div class="cats-line" aria-label="Categories">
             <span class="tag on">Guidance</span><span class="tag">Love</span><span class="tag">Career</span><span class="tag">Family</span><span class="tag">Body/Health</span>
@@ -962,7 +988,7 @@ document.documentElement.classList.add("js");
         </div>
         <div class="copy">
           <p class="eyebrow">The card</p>
-          <h3>Look, feel, and find the word.</h3>
+          <h3>Look, feel, then turn over a word card.</h3>
           <p>Every card walks you through the same gentle steps. Each one can be skipped.</p>
           <ol class="steps">
             <li>
@@ -1022,9 +1048,9 @@ document.documentElement.classList.add("js");
         </div>
         <div class="copy">
           <p class="eyebrow">05 · Daemon</p>
-          <h3>Your Daemon reads, and asks.</h3>
-          <p>Your Daemon reads what you chose and what you wrote, then asks one question at a time. Answer if you like. Its reading comes last, and you can keep talking, or draw another card right inside the chat.</p>
-          <p style="margin-top:14px">It never tells you what will happen. It helps you notice what you already know.</p>
+          <h3>First, it listens. Then, a next step.</h3>
+          <p>Your Daemon is HiDae's name for your own inner voice. It reads the details you picked and what you wrote, starts by acknowledging how you feel, then asks you one question. Once you answer, it points to one thing within your control and suggests one small, concrete step.</p>
+          <p style="margin-top:14px">It won't make decisions for you. It helps you sort what's out of your hands from what you can do today.</p>
         </div>
       </div>
     </div>
@@ -1036,7 +1062,7 @@ document.documentElement.classList.add("js");
       <div class="head">
         <p class="eyebrow">The deck</p>
         <h2 id="deck-title">Hand-painted cards with <em>nothing to decode.</em></h2>
-        <p>Every image is a watercolour with room to wander. There is no meaning to look up: what you see in it is the point.</p>
+        <p>Every watercolor leaves space on purpose, room for your own story. Look at the same card in a different mood and you'll notice different things. All you ask is: what do I see, and how do I feel?</p>
       </div>
       <ul class="deck-row" aria-label="A selection of HiDae image cards">
         <li><div class="art"><img src="assets/cards/beautiful-butterfly.jpg" alt="A golden butterfly emerging from its cocoon." width="542" height="720" loading="lazy"></div></li>
@@ -1056,9 +1082,9 @@ document.documentElement.classList.add("js");
   <section class="mirror" aria-labelledby="mirror-title">
     <div class="wrap">
       <div class="copy">
-        <p class="eyebrow">Not fortune-telling</p>
-        <h2 id="mirror-title">Not a tarot app. <em>A mirror.</em></h2>
-        <p>Fortune-telling asks you to wait for luck. HiDae asks what you see, what you feel, and what you want to do next. The answers were yours all along.</p>
+        <p class="eyebrow">Your own answer</p>
+        <h2 id="mirror-title">No right answer. <em>Just what you see.</em></h2>
+        <p>No one labels you, and no one tells you you're overthinking. What you see and what you write is your answer for now. HiDae doesn't predict the future. It helps you see what you already knew but hadn't looked at clearly.</p>
       </div>
       <div class="vs" role="table" aria-label="Fortune-telling compared with HiDae">
         <div class="vs-row vs-h" role="row"><div role="columnheader">Fortune-telling</div><div role="columnheader">HiDae</div></div>
@@ -1074,12 +1100,12 @@ document.documentElement.classList.add("js");
   <section class="meet" id="daemon" aria-labelledby="meet-title">
     <div class="wrap">
       <div class="meet-art">
-        <img class="float" src="assets/daemon.png" alt="The Daemon: a warm amber watercolour droplet in a soft golden glow." width="360" height="360" loading="lazy">
+        <img class="float" src="assets/daemon.png" alt="The Daemon: a warm amber watercolor droplet in a soft golden glow." width="360" height="360" loading="lazy">
       </div>
       <div class="copy">
         <p class="eyebrow">Meet your Daemon</p>
         <h2 id="meet-title">This is your Daemon. You give it a name.</h2>
-        <p>It won't tell you what things mean. It will help you find what they mean to you.</p>
+        <p>There's a voice in you that has been trying to speak, but life gets busy and loud and it gets drowned out. In HiDae, that voice is your Daemon. It won't explain what a card means. It asks one question at a time and helps you put what you're feeling into words.</p>
         <div class="namecard" aria-label="Naming your Daemon, as in the app">
           <p class="eyebrow">Name your Daemon</p>
           <div class="nameinput" style="color:var(--ink-3)">Type a name</div>
@@ -1136,7 +1162,7 @@ document.documentElement.classList.add("js");
         </div>
         <div class="faq-item">
           <h3>How does a reading work?</h3>
-          <p>Start with a question on your mind and draw a card. Then four short steps: Look (what catches your eye first), Feel (how you would feel inside the picture), Word (a word card turns over) and Write (where it shows up in your life right now). Every step can be skipped, and there are no streaks or scores to keep up. The deck has 130 picture cards and 88 word cards.</p>
+          <p>Start with something that's on your mind and draw a card. Then four short steps: Look (what catches your eye first), Feel (how you would feel inside the picture), Word (a word card turns over) and Write (where it shows up in your life right now). When you're done, your Daemon asks you one question first. Once you answer, it acknowledges how you feel, points to one thing within your control and suggests one small, concrete step. Every step can be skipped, and there are no streaks or scores to keep up. The deck has 130 picture cards and 88 word cards.</p>
         </div>
         <div class="faq-item">
           <h3>What is the Daemon?</h3>
@@ -1144,7 +1170,7 @@ document.documentElement.classList.add("js");
         </div>
         <div class="faq-item">
           <h3>Is HiDae free?</h3>
-          <p>Yes, it is free to start, with no account needed. Cards are always free. A 7-day free trial of HiDae Pro opens every category and layout, and you can see the paid plans inside the app.</p>
+          <p>Yes, it is free to start, with no account needed. Drawing cards is always free, and the free plan includes 3 guided readings and 6 follow-up questions, with no time limit. A 7-day free trial of HiDae Pro opens every category and layout, and you can see the paid plans inside the app.</p>
         </div>
         <div class="faq-item">
           <h3>Is HiDae therapy?</h3>
@@ -1168,9 +1194,10 @@ document.documentElement.classList.add("js");
       <div class="card">
         <div>
           <p class="eyebrow">Free to start</p>
-          <h2 id="final-title">Your answers are already inside you.</h2>
-          <p>Cards are always free. A 7-day trial of HiDae Pro opens every category and every layout, plus 75 readings and 150 questions with your Daemon.</p>
-          <div class="stores">
+          <h2 id="final-title">What will you<br>see today?</h2>
+          <p>No need to know what to write. Start from whatever you see right now.</p>
+          <p>Drawing a card is always free. The free plan includes 3 guided readings and 6 follow-up questions, with no sign-up. A 7-day trial of HiDae Pro opens every category and every layout, plus 75 readings and 150 questions with your Daemon.</p>
+          <div class="stores" id="download">
             <a class="store" href="https://apps.apple.com/app/id6763971990" aria-label="Download HiDae on the App Store">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
               <span><small>Download on the</small><strong>App Store</strong></span>
@@ -1264,6 +1291,21 @@ document.documentElement.classList.add("js");
   stack.addEventListener("click", function () { draw(); });
   stack.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); draw(); } });
   var lastC = -1, lastW = -1, nextC = pick(CARDS.length, -1), busy = false;
+  /* Set card instead of a random one: the hero's feeling buttons (birdcage) and ?card=<id> links.
+     Random draw stays the default; only the next draw is fixed. */
+  var felt = "", feelNote = $("[data-feelnote]"), feelNoteDef = feelNote.textContent;
+  function cardIndex(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i][0] === id) return i; return -1; }
+  function drawCard(id, q) {
+    var i = cardIndex(id); if (i < 0 || busy) return;
+    nextC = i;
+    if (q >= 0 && q < QUESTIONS.length) { lastQ = q; setQ(QUESTIONS[q]); ownQ.value = ""; syncURL(); }
+    draw();
+  }
+  try { var cv = cardIndex(new URLSearchParams(location.search).get("card") || ""); if (cv >= 0) nextC = cv; } catch (e) {}
+  /* question 10 "What do I already know, deep down?" goes with the hero card */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-feel]"), function (b) {
+    b.addEventListener("click", function () { felt = b.getAttribute("data-feel"); drawCard(b.getAttribute("data-card"), 9); });
+  });
   function pick(n, avoid) { var i; do { i = Math.floor(Math.random() * n); } while (n > 1 && i === avoid); return i; }
   function src(i) { return "assets/draw/" + CARDS[i][0] + ".jpg"; }
   function preload(i) { var p = new Image(); p.src = src(i); }
@@ -1278,10 +1320,11 @@ document.documentElement.classList.add("js");
       $("[data-asked]").textContent = qEl.textContent;
       var q2 = $("[data-q2]"); q2.textContent = qEl.textContent; q2.className = qEl.className;
       img.src = src(c);
-      img.alt = "Watercolour card: " + card[1] + ".";
+      img.alt = "Watercolor card: " + card[1] + ".";
       $("[data-code]").textContent = codeFor(c, w);
       var wd = $("[data-word]"); wd.textContent = WORDS[w]; wd.className = "kw-word" + (WORDS[w].length > 10 ? " long" : WORDS[w].length > 7 ? " mid" : "");
       $("[data-feelq]").textContent = FEEL[card[0]] || $("[data-feelq]").textContent;
+      feelNote.textContent = felt ? "You picked \u201c" + felt + "\u201d. If another word fits better, write it below." : feelNoteDef; felt = "";
       $("[data-wordq]").textContent = "Where do you see \u201c" + WORDS[w] + "\u201d in the picture? The two don't have to match.";
       $("[data-look]").innerHTML = card[2].map(function (t) { return "<li>" + t + "</li>"; }).join("");
       mine.value = card[3].replace(/\s*(\.\.\.|…|⋯+)\s*$/, "") + T.join;
