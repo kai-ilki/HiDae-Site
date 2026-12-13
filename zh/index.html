@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="HiDae">
 <meta property="og:url" content="https://kai-ilki.github.io/HiDae-Site/zh/">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="HiDae｜別再等命運安排，人生由你作主。">
+<meta property="og:title" content="HiDae｜籠門開了，你第一個感覺是什麼？">
 <meta property="og:description" content="卡片不預測未來，只映照出你心裡藏著的事。心理投射卡 App，免費開始。">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://kai-ilki.github.io/HiDae-Site/assets/og-zh.png?v=2">
@@ -26,7 +26,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="HiDae｜映照你的內心，不預測未來。三張手繪水彩圖卡和 HiDae 的水滴。">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HiDae｜別再等命運安排，人生由你作主。">
+<meta name="twitter:title" content="HiDae｜籠門開了，你第一個感覺是什麼？">
 <meta name="twitter:description" content="卡片不預測未來，只映照出你心裡藏著的事。">
 <meta name="twitter:image" content="https://kai-ilki.github.io/HiDae-Site/assets/og-zh.png?v=2">
 <meta name="twitter:image:alt" content="HiDae｜映照你的內心，不預測未來。">
@@ -115,7 +115,7 @@
      "name": "一次解讀怎麼進行？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "先想一個你在意的問題，再抽一張卡，接著走四個小步驟：觀察（第一眼注意到什麼）、感受（如果你在畫裡，會有什麼感覺）、詞（翻開一張字卡）、寫（這件事在你生活的哪個角落）。每一步都能跳過，也沒有連續打卡或分數壓力。整副卡共有 130 張圖卡和 88 張字卡。"
+      "text": "先想一件放在心上的事，再抽一張卡，接著走四個小步驟：觀察（第一眼注意到什麼）、感受（如果你在畫裡，會有什麼感覺）、詞（翻開一張字卡）、寫（這件事在你生活的哪個角落）。寫完之後，你內在的聲音會先問你一個問題，等你回答後，它會接住你的感受、點出一件你控制得到的事，再給你一個具體的小步驟。每一步都能跳過，也沒有連續打卡或分數壓力。整副卡共有 130 張圖卡和 88 張字卡。"
      }
     },
     {
@@ -131,7 +131,7 @@
      "name": "HiDae 要付費嗎？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "免費就能開始，不用註冊帳號。抽卡永遠免費；Pro 可以免費試用 7 天，解鎖所有主題與版面。付費方案在 App 裡就能看到。"
+      "text": "免費就能開始，不用註冊帳號。抽卡永遠免費，免費方案共有 3 次解讀和 6 個追問，沒有使用期限。Pro 可以免費試用 7 天，解鎖所有主題與版面。付費方案在 App 裡就能看到。"
      }
     },
     {
@@ -549,6 +549,19 @@
   .scr .btns { gap: 12px; }
 
   /* ---------- How a reading goes ---------- */
+  .hcard { margin: 4px 0 0; }
+  .hcard img { display: block; width: min(240px, 62vw); height: auto; border-radius: 12px; box-shadow: 0 10px 28px rgba(14,14,14,.14); transform: rotate(-2deg); }
+  .feel-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+  /* hero feeling buttons: tapping one draws the birdcage card in #try (see drawCard in the draw script) */
+  .feel-opts button { padding: 12px 22px; border-radius: var(--r-full); border: 1.5px solid var(--gold); background: #FFFFFF; font: 700 16px/1 var(--ui); color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+  .feel-opts button:hover, .feel-opts button:focus-visible { background: var(--gold); color: var(--on-accent); }
+  .feel-hint { margin: -6px 0 18px; font-size: 14px; color: var(--ink-3); }
+  .stuck-quotes { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-family: var(--display); font-size: clamp(1.4rem, 5vw, 1.9rem); line-height: 1.3; color: var(--ink); }
+  .stuck { background: var(--paper); }
+  .stuck .head { margin-bottom: 24px; }
+  .stuck .head h2 em { font-style: italic; font-weight: 400; color: var(--gold-text); }
+  .stuck-list { margin-top: 0; font-size: 1.0625rem; max-width: 34em; }
+  .stuck-note { margin-top: 24px; color: var(--ink-2); font-size: 1.0625rem; max-width: 34em; }
   .how { background: var(--ground); }
   .row { display: grid; gap: 36px; align-items: center; padding: 40px 0; }
   .row + .row { border-top: 1px solid var(--line); }
@@ -743,20 +756,17 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div>
-        <p class="eyebrow">心理投射卡 App</p>
-        <h1 id="hero-title"><span class="nb">別再等命運安排，</span><em>人生由你作主。</em></h1>
-        <p class="lead">卡片不預測未來，只映照出你心裡藏著的事。抽一張水彩圖卡，翻開今天的詞，你內在的聲音會一題一題問你，讓你聽見自己真正在想什麼。</p>
-        <div class="stores" id="download">
-          <a class="store" href="https://apps.apple.com/app/id6763971990" aria-label="在 App Store 下載 HiDae">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
-            <span><small>下載於</small><strong>App Store</strong></span>
-          </a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.hermittechllc.innerlight&amp;hl=zh_TW" aria-label="在 Google Play 下載 HiDae">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.23.25-.36.63-.36 1.12v17.16c0 .49.13.87.36 1.12l.06.05 9.62-9.62v-.23L3.66 2.25l-.06.05zm12.88 12.95-3.2-3.21v-.23l3.2-3.2.07.04 3.8 2.16c1.08.62 1.08 1.63 0 2.24l-3.8 2.16-.07.04zm-.07.04L13.13 12 3.6 21.7c.35.37.93.42 1.59.05l11.22-6.37M16.41 8.7 5.19 2.33c-.66-.37-1.24-.32-1.59.05L13.13 12l3.28-3.3z"/></svg>
-            <span><small>立即下載</small><strong>Google Play</strong></span>
-          </a>
+        <figure class="hcard"><img src="../assets/draw/open-birdcage.jpg" alt="水彩圖卡：籠門開著，一隻小鳥還待在鳥籠裡。" width="480" height="637"></figure>
+        <h1 id="hero-title"><span class="nb">籠門開了，</span><em><span class="nb">你第一個</span><span class="nb">感覺是什麼？</span></em></h1>
+        <div class="feel-opts" role="group" aria-label="選一個最接近你的感覺">
+          <button type="button" data-feel="自在" data-card="open-birdcage">自在</button>
+          <button type="button" data-feel="好奇" data-card="open-birdcage">好奇</button>
+          <button type="button" data-feel="不安" data-card="open-birdcage">不安</button>
+          <button type="button" data-feel="掙扎" data-card="open-birdcage">掙扎</button>
         </div>
-        <p class="fine"><b>免費開始，免註冊帳號。</b> Pro 可免費試用 7 天。</p>
+        <p class="feel-hint jsonly">點一個最接近的感覺，就從這張卡開始。</p>
+        <p class="lead">同一張卡，每個人第一眼看見的都不一樣。有人看見自由，有人先感到不安。你看見什麼，就從那裡開始寫。</p>
+        <p class="fine"><b>免費開始，免註冊帳號。</b></p>
       </div>
 
       <div class="draw" id="try">
@@ -828,7 +838,7 @@
             <ul class="r-chips" data-look aria-label="你可能會注意到的細節"></ul>
             <p class="eyebrow r-step">感受</p>
             <p class="r-q" data-feelq>如果你走進這張圖裡，你會有什麼感覺？</p>
-            <p class="r-note r-gap">沒有對錯，第一個冒出來的感覺就好。</p>
+            <p class="r-note r-gap" data-feelnote>沒有對錯，第一個冒出來的感覺就好。</p>
             <p class="eyebrow r-step">詞</p>
             <p class="r-q r-gap" data-wordq></p>
             <p class="eyebrow r-step">回到你的問題</p>
@@ -876,13 +886,29 @@
     </div>
   </div>
 
+  <!-- Stuck -->
+  <section class="stuck" aria-labelledby="stuck-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">你是不是也這樣</p>
+        <h2 id="stuck-title"><span class="nb">明明什麼都沒做，</span><em class="nb">卻累到不行？</em></h2>
+      </div>
+      <ul class="stuck-quotes">
+        <li>「我沒事啦。」</li>
+        <li>「再看看吧⋯⋯」</li>
+        <li>「等我想清楚再說。」</li>
+      </ul>
+      <p class="stuck-note">有些事悶在心裡沒說，卻一直在默默消耗你。你不用一次想通，HiDae 也不會替你做決定，只陪你先把這件事理清楚，找出現在就能跨出去的一小步。</p>
+    </div>
+  </section>
+
   <!-- How a reading goes -->
   <section class="how" id="how" aria-labelledby="how-title">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">一次解讀怎麼進行</p>
-        <h2 id="how-title"><span class="nb">給自己安靜的幾分鐘。</span><span class="nb">一張卡。</span><span class="nb">用你自己的話。</span></h2>
-        <p>不用背規則，也不用查卡片代表什麼。看一看、感受一下、寫下來，你內在的聲音會幫你聽見自己剛剛說了什麼。</p>
+        <h2 id="how-title"><span class="nb">憑第一眼的</span><span class="nb">直覺就好。</span></h2>
+        <p>不用查這張卡代表什麼，也不用管文筆好不好。看見什麼，就從那裡開始。</p>
       </div>
 
       <!-- Row 1: Home -->
@@ -921,7 +947,7 @@
         </div>
         <div class="copy">
           <p class="eyebrow">開始</p>
-          <h3>從你心裡在意的事開始。</h3>
+          <h3>從一件放在心上的事開始。</h3>
           <p>輸入一個問題，或點「給我一個問題」讓 App 幫你出題。選好想聊的主題，就可以抽卡。免費版就能使用「指引」主題，試用期間則會解鎖所有主題。</p>
           <div class="cats-line" aria-label="類別">
             <span class="tag on">指引</span><span class="tag">愛情</span><span class="tag">事業</span><span class="tag">家庭</span><span class="tag">身體與健康</span>
@@ -1020,9 +1046,9 @@
         </div>
         <div class="copy">
           <p class="eyebrow">05 · 對話</p>
-          <h3>內在的聲音看完你寫的內容，接著發問。</h3>
-          <p>你內在的聲音會看完你選的細節和寫下的內容，一次只問一個問題，想回答再回答。最後才給出解讀；之後你可以繼續聊，也可以直接在對話裡再抽一張卡。</p>
-          <p style="margin-top:14px">它不預測未來，只幫你看見自己其實早就知道的事。</p>
+          <h3>先接住感受，再看下一步。</h3>
+          <p>你內在的聲音會看完你選的細節和寫下的內容，先接住你的感受、不急著給建議，再問你一個問題。你回答之後，它會點出一件你自己控制得到的事，再給你一個具體的小步驟。</p>
+          <p style="margin-top:14px">它不會替你做決定，只陪你分清楚：哪些是你控制不到的，哪些是你今天就能先做的。</p>
         </div>
       </div>
     </div>
@@ -1034,7 +1060,7 @@
       <div class="head">
         <p class="eyebrow">卡組</p>
         <h2 id="deck-title"><span class="nb">手繪水彩卡，</span><em class="nb">不用費心解讀。</em></h2>
-        <p>每張水彩畫都留了讓你自由想像的空間。卡片沒有標準答案，你在圖裡看見什麼，才是重點。</p>
+        <p>每張水彩圖卡都刻意留了白，留給你自己的故事。同一張卡，在不同心境下看，注意到的細節也會不同。你只要問自己：我看見什麼？我有什麼感覺？</p>
       </div>
       <ul class="deck-row" aria-label="HiDae 圖卡精選">
         <li><div class="art"><img src="../assets/cards/beautiful-butterfly.jpg" alt="一隻正從繭裡鑽出來的金色蝴蝶。" width="542" height="720" loading="lazy"></div></li>
@@ -1054,9 +1080,9 @@
   <section class="mirror" aria-labelledby="mirror-title">
     <div class="wrap">
       <div class="copy">
-        <p class="eyebrow">不是算命</p>
-        <h2 id="mirror-title"><span class="nb">不是算命 App，</span><em class="nb">而是一面鏡子。</em></h2>
-        <p>算命要你等好運降臨；HiDae 問的是你看見什麼、感受到什麼、下一步想怎麼做。答案，一直都在你身上。</p>
+        <p class="eyebrow">你自己的答案</p>
+        <h2 id="mirror-title"><span class="nb">卡沒有標準答案，</span><em class="nb">答案是你看見的。</em></h2>
+        <p>沒有人替你貼標籤，也沒有人說你想太多。你看見什麼、寫下什麼，就是此刻屬於你的答案。HiDae 不預測未來，只陪你看見心裡早就知道、卻一直沒看清的事。</p>
       </div>
       <div class="vs" role="table" aria-label="算命與 HiDae 的比較">
         <div class="vs-row vs-h" role="row"><div role="columnheader">算命</div><div role="columnheader">HiDae</div></div>
@@ -1077,7 +1103,7 @@
       <div class="copy">
         <p class="eyebrow">認識你內在的聲音</p>
         <h2 id="meet-title"><span class="nb">替你內在的聲音</span><span class="nb">取個名字。</span></h2>
-        <p>它不會告訴你事情代表什麼，而是陪你找出它們對你的意義。</p>
+        <p>你心裡其實一直有個想說話的聲音，只是平常太忙、太吵，被蓋過去了。在 HiDae 裡，它就是你內在的聲音。它不會解釋這張卡代表什麼，每次只問一個問題，陪你把心裡真正想說的話慢慢理出來。</p>
         <div class="namecard" aria-label="幫你內在的聲音取個名字（App 畫面）">
           <p class="eyebrow">幫你內在的聲音取個名字</p>
           <div class="nameinput" style="color:var(--ink-3)">輸入名字</div>
@@ -1134,7 +1160,7 @@
         </div>
         <div class="faq-item">
           <h3>一次解讀怎麼進行？</h3>
-          <p>先想一個你在意的問題，再抽一張卡，接著走四個小步驟：觀察（第一眼注意到什麼）、感受（如果你在畫裡，會有什麼感覺）、詞（翻開一張字卡）、寫（這件事在你生活的哪個角落）。每一步都能跳過，也沒有連續打卡或分數壓力。整副卡共有 130 張圖卡和 88 張字卡。</p>
+          <p>先想一件放在心上的事，再抽一張卡，接著走四個小步驟：觀察（第一眼注意到什麼）、感受（如果你在畫裡，會有什麼感覺）、詞（翻開一張字卡）、寫（這件事在你生活的哪個角落）。寫完之後，你內在的聲音會先問你一個問題，等你回答後，它會接住你的感受、點出一件你控制得到的事，再給你一個具體的小步驟。每一步都能跳過，也沒有連續打卡或分數壓力。整副卡共有 130 張圖卡和 88 張字卡。</p>
         </div>
         <div class="faq-item">
           <h3>「內在的聲音」是什麼？</h3>
@@ -1142,7 +1168,7 @@
         </div>
         <div class="faq-item">
           <h3>HiDae 要付費嗎？</h3>
-          <p>免費就能開始，不用註冊帳號。抽卡永遠免費；Pro 可以免費試用 7 天，解鎖所有主題與版面。付費方案在 App 裡就能看到。</p>
+          <p>免費就能開始，不用註冊帳號。抽卡永遠免費，免費方案共有 3 次解讀和 6 個追問，沒有使用期限。Pro 可以免費試用 7 天，解鎖所有主題與版面。付費方案在 App 裡就能看到。</p>
         </div>
         <div class="faq-item">
           <h3>HiDae 可以取代心理諮商嗎？</h3>
@@ -1166,9 +1192,10 @@
       <div class="card">
         <div>
           <p class="eyebrow">免費開始</p>
-          <h2 id="final-title">答案，<br>其實早就在你心裡。</h2>
-          <p>抽卡永遠免費，並包含 3 次完整解讀。Pro 可免費試用 7 天，解鎖所有主題與版面，另含 75 次解讀與 150 個追問。如果只想解鎖所有主題，也可以一次買斷內容通行證。</p>
-          <div class="stores">
+          <h2 id="final-title">你今天<br>會看見什麼？</h2>
+          <p>不用先想好要寫什麼。此刻看見什麼，就從那裡下筆吧。</p>
+          <p>抽卡永遠免費，免費方案共有 3 次解讀和 6 個追問。Pro 可免費試用 7 天，解鎖所有主題與版面，另含 75 次解讀與 150 個追問。如果只想解鎖所有主題，也可以一次買斷內容通行證。</p>
+          <div class="stores" id="download">
             <a class="store" href="https://apps.apple.com/app/id6763971990" aria-label="在 App Store 下載 HiDae">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
               <span><small>下載於</small><strong>App Store</strong></span>
@@ -1224,7 +1251,7 @@
   var CARDS = [["lighthouse","夜晚平靜海面上的一座燈塔",["光束","平靜的海","倒影","小小的礁石"],"我現在一直亮著的那盞燈是⋯⋯"],["sunrise-mountains","太陽從雪山後方升起",["升起的太陽","積雪的山峰","金色的光圈","棕色的山坡"],"現在對我來說，正在升起的是⋯⋯"],["desert-flower","廣闊沙漠裡的一朵紅花",["紅花","乾燥的山丘","細細的莖","空曠的沙地"],"即使在這裡，我心裡仍在綻放的是⋯⋯"],["sprout-concrete","從水泥裂縫中長出的綠芽",["綠葉","裂縫","灰色的水泥","黑色的線條"],"現在從我生活的裂縫裡長出來的是⋯⋯"],["fog-path","霧中樹林裡一條隱約的小路",["微弱的光","霧","光禿的樹","小路"],"現在我前方微弱的光是⋯⋯"],["golden-compass","在黑暗中發光的華麗金色羅盤",["指針","金色的外框","深色的背景","金色的斑點"],"我現在被拉向的方向是⋯⋯"],["storm-teacup","裝著一場海上風暴的茶杯",["巨大的浪","小小的茶杯","杯子的把手","四周平靜的留白"],"現在我茶杯裡的風暴是⋯⋯"],["paper-boat","星空下、深色水面上的一艘紙船",["白色的紙船","滿天的星星","深色的水面","小小的漣漪"],"我現在要航向的地方是⋯⋯"],["castle-snail","背著一座城堡的蝸牛",["城堡","殼","觸角","長長的身體"],"我現在背在身上的是⋯⋯"],["rope-knot","一團糾結的巨大繩結",["一圈圈的繩子","磨損的繩頭","勒緊的中心","交纏的纖維"],"我現在解不開的結是⋯⋯"],["dove-hand","停在張開手掌上的白鴿",["白鴿","張開的手","紅色的腳","柔軟的羽毛"],"我現在輕輕捧著的是⋯⋯"],["tree-hug","在陽光下抱著巨大樹幹的女人",["巨大的樹幹","環抱的雙臂","陽光","綠色的葉子"],"我現在依靠的是⋯⋯"],["riverbanks","隔著平靜水面向彼此伸手的兩個人",["牽著的手","平靜的水面","倒影","金色的天空"],"我現在想跨過去靠近的人是⋯⋯"],["jellyfish","深海裡一隻發著微光的小水母",["發光的身體","長長的觸手","深色的海水","微小的光點"],"我現在帶著的那一點光是⋯⋯"],["moon-phases","排成一圈的月相",["滿月","彎彎的月牙","圓圈","中間的藍色暈染"],"我現在所在的階段是⋯⋯"],["stormy-boat","暴風雨海面上的一艘小船",["小小的船","巨浪","陰暗的天空","空無一物的遠方"],"現在包圍著我的浪是⋯⋯"],["sun-kite","藍天裡一只笑臉太陽風箏",["微笑的太陽","長長的線","小小的蝴蝶結","藍色的天空"],"現在讓我飛起來的是⋯⋯"],["open-birdcage","籠門開著，卻還待在裡面的小鳥",["打開的門","小鳥","金色的欄杆","頂端的掛環"],"現在為我打開的門是⋯⋯"]];
   /* Feel question per card: be the person or animal; for objects, just look at it (Kai, 8 Dec: "if you were the rope" reads oddly) */
   var FEEL = {"lighthouse": "看著那座在夜裡照著海面的燈塔，你心裡有什麼感覺？", "sunrise-mountains": "如果你站在雪山上，看著太陽升起，你會有什麼感覺？", "desert-flower": "看著沙漠裡那朵紅花，你心裡有什麼感覺？", "sprout-concrete": "看著從水泥裂縫裡長出來的小芽，你心裡有什麼感覺？", "fog-path": "如果你站在霧裡的那條小路上，你會有什麼感覺？", "golden-compass": "如果你在黑暗中拿著那個羅盤，你會有什麼感覺？", "storm-teacup": "如果你在那個茶杯裡，四周都是浪，你會有什麼感覺？", "paper-boat": "看著星空下、水面上那艘紙船，你心裡有什麼感覺？", "castle-snail": "如果你是那隻蝸牛，背著那座城堡，你會有什麼感覺？", "rope-knot": "看著那團繩結，你心裡有什麼感覺？", "dove-hand": "如果你是那隻白鴿，或是那隻手，你會有什麼感覺？", "tree-hug": "如果你是抱著樹的那個人，或是那棵樹，你會有什麼感覺？", "riverbanks": "如果你是隔著水、向對方伸手的其中一人，你會有什麼感覺？", "jellyfish": "如果你是深海裡那隻發光的水母，你會有什麼感覺？", "moon-phases": "看著那一圈月亮，你心裡有什麼感覺？", "stormy-boat": "如果你在大浪裡的那艘小船上，你會有什麼感覺？", "sun-kite": "看著藍天裡那只風箏，你心裡有什麼感覺？", "open-birdcage": "如果你是那隻小鳥，待在籠門開著的鳥籠裡，你會有什麼感覺？"};
-  var QUESTIONS = ["我現在還放不下的是什麼？", "我現在真正想要的是什麼？", "我一直在逃避、拖延什麼？", "接下來，我想把心力放在哪裡？", "有什麼情緒，是我一直不敢去感受的？", "我的生活裡，還缺少一點什麼？", "有什麼事，一直悄悄壓在我心上？", "我準備好放下什麼了？", "今天做點什麼，會讓自己輕鬆一點？", "其實我心裡早就知道的是什麼？", "接下來，我可以先踏出哪一小步？", "有什麼事我很驕傲，卻很少說出口？"];
+  var QUESTIONS = ["我現在還放不下的是什麼？", "我現在真正想要的是什麼？", "我一直在逃避、拖延什麼？", "接下來，我想把心力放在哪裡？", "有什麼情緒，是我一直不敢去感受的？", "我的生活裡，還缺少一點什麼？", "有什麼事，一直悄悄壓在我心上？", "我準備好放下什麼了？", "今天做點什麼，會讓自己輕鬆一點？", "有什麼事，其實我心裡早就有答案了？", "接下來，我可以先踏出哪一小步？", "有什麼事我很驕傲，卻很少說出口？"];
   var WORDS = ["平靜", "自由", "安全", "信任", "滿足", "猶豫", "渴望", "焦慮", "迷惘", "孤單", "疲憊", "後悔", "歸屬", "夢", "禮物", "鑰匙", "光", "愛情", "種子", "門", "鏡子", "面具", "時間", "牆", "遊戲", "鎖", "金錢", "奇蹟"];
   var root = document.getElementById("try");
   if (!root) return;
@@ -1262,6 +1289,21 @@
   stack.addEventListener("click", function () { draw(); });
   stack.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); draw(); } });
   var lastC = -1, lastW = -1, nextC = pick(CARDS.length, -1), busy = false;
+  /* Set card instead of a random one: the hero's feeling buttons (birdcage) and ?card=<id> links.
+     Random draw stays the default; only the next draw is fixed. */
+  var felt = "", feelNote = $("[data-feelnote]"), feelNoteDef = feelNote.textContent;
+  function cardIndex(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i][0] === id) return i; return -1; }
+  function drawCard(id, q) {
+    var i = cardIndex(id); if (i < 0 || busy) return;
+    nextC = i;
+    if (q >= 0 && q < QUESTIONS.length) { lastQ = q; setQ(QUESTIONS[q]); ownQ.value = ""; syncURL(); }
+    draw();
+  }
+  try { var cv = cardIndex(new URLSearchParams(location.search).get("card") || ""); if (cv >= 0) nextC = cv; } catch (e) {}
+  /* question 10 「有什麼事，其實我心裡早就有答案了？」 goes with the hero card */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-feel]"), function (b) {
+    b.addEventListener("click", function () { felt = b.getAttribute("data-feel"); drawCard(b.getAttribute("data-card"), 9); });
+  });
   function pick(n, avoid) { var i; do { i = Math.floor(Math.random() * n); } while (n > 1 && i === avoid); return i; }
   function src(i) { return "../assets/draw/" + CARDS[i][0] + ".jpg"; }
   function preload(i) { var p = new Image(); p.src = src(i); }
@@ -1280,6 +1322,7 @@
       $("[data-code]").textContent = codeFor(c, w);
       var wd = $("[data-word]"); wd.textContent = WORDS[w]; wd.className = "kw-word" + ("");
       $("[data-feelq]").textContent = FEEL[card[0]] || $("[data-feelq]").textContent;
+      feelNote.textContent = felt ? "你剛才選了「" + felt + "」。如果有更貼近的詞，也可以寫在下面。" : feelNoteDef; felt = "";
       $("[data-wordq]").textContent = "你在畫面的哪裡看見「" + WORDS[w] + "」？圖和詞不一定要搭得上。";
       $("[data-look]").innerHTML = card[2].map(function (t) { return "<li>" + t + "</li>"; }).join("");
       mine.value = card[3].replace(/\s*(\.\.\.|…|⋯+)\s*$/, "") + T.join;
