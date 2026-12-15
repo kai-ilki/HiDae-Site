@@ -131,7 +131,7 @@
      "name": "Is HiDae free?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, it is free to start, with no account needed. Drawing cards is always free, and the free plan includes 3 guided readings and 6 follow-up questions, with no time limit. A 7-day free trial of HiDae Pro opens every category and layout, and you can see the paid plans inside the app."
+      "text": "Yes, it is free to start, with no account needed. Drawing cards is always free, and the free plan includes 3 guided readings and 6 follow-up questions, with no time limit. A 7-day free trial of HiDae Pro opens every category and layout, and you can see the paid plans inside the app. The free plan saves up to 5 journal entries; the trial, Pro or the Content Pass keep saving without a limit. Entries you have saved don’t disappear when your plan ends."
      }
     },
     {
@@ -645,6 +645,33 @@ document.documentElement.classList.add("js");
   .greetband b { display: block; font: 600 19px/1.2 var(--display); color: var(--ink); }
   .greetband span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
 
+  /* ---------- Journey (journal history) ----------
+     Mockup follows Mobile_app/features/history/screens/HistoryView.tsx (27 Nov 2026 redesign):
+     month headings, fanned card thumbnails, date, question in quotes (card words when none), one line of the note. */
+  .journey .wrap { display: grid; gap: 40px; align-items: center; }
+  .journey h2 { font-size: clamp(2rem, 6.4vw, 3.1rem); letter-spacing: -.02em; margin: 12px 0 16px; }
+  .journey .copy > p:not(.eyebrow) { color: var(--ink-2); max-width: 30em; }
+  .journey h2 em { font-style: italic; font-weight: 400; color: var(--gold-text); }
+  .journey .closing { margin-top: 24px; font-family: var(--display); font-size: 1.25rem; line-height: 1.45; color: var(--ink) !important; }
+  .j-title { font: 600 28px/34px var(--display); margin: 4px 0 10px; }
+  .j-month { font: 600 19px/26px var(--display); margin: 8px 0 4px; }
+  .j-row + .j-month { margin-top: 18px; }
+  .j-row { display: flex; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .j-thumbs { position: relative; width: 92px; height: 72px; flex-shrink: 0; }
+  .j-thumbs img { position: absolute; top: 3px; width: 48px; height: 66px; border-radius: 7px; border: 2px solid #fff; background: var(--paper); object-fit: cover; box-shadow: 0 2px 6px rgba(14,14,14,.10); }
+  .j-thumbs.one img { left: 22px; }
+  .j-thumbs.three img:nth-child(1) { left: 4px; transform: rotate(-7deg); }
+  .j-thumbs.three img:nth-child(2) { left: 22px; }
+  .j-thumbs.three img:nth-child(3) { left: 40px; transform: rotate(7deg); }
+  .j-text { flex: 1; min-width: 0; }
+  .j-date { font: 400 13px/18px var(--ui); color: var(--ink-3); }
+  .j-q { font: 400 18px/25px var(--display); color: var(--ink); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .j-note { font: 400 15px/23px var(--ui); color: var(--ink-2); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .j-switch { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: #fff; box-shadow: 0 8px 24px rgba(14,14,14,.14); }
+  .j-switch i { width: 56px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+  .j-switch i.on { background: var(--ink); }
+  .j-switch svg { width: 20px; height: 20px; }
+
   /* ---------- Privacy ---------- */
   .privacy .wrap { display: grid; gap: 32px; align-items: center; }
   .privacy h2 { font-size: clamp(1.9rem, 5.6vw, 2.75rem); letter-spacing: -.015em; margin: 12px 0 14px; }
@@ -709,6 +736,7 @@ document.documentElement.classList.add("js");
     .meet .wrap { grid-template-columns: .9fr 1.1fr; gap: 72px; }
     .meet-art img { width: 380px; }
     .meet .wrap { align-items: center; }
+    .journey .wrap { grid-template-columns: .9fr 1.1fr; gap: 72px; }
     .privacy .wrap { grid-template-columns: 1.1fr .9fr; gap: 72px; }
     .privacy .lock { justify-self: end; }
     .final .card { grid-template-columns: 1.15fr .85fr; padding: 64px 72px; }
@@ -1124,6 +1152,42 @@ document.documentElement.classList.add("js");
     </div>
   </section>
 
+  <!-- Journey: entries add up to a record you can look back on (Kai, 14 Dec 2026) -->
+  <section class="journey" id="journey" aria-labelledby="journey-title">
+    <div class="wrap">
+      <div class="phone-slot">
+        <div class="phone" role="img" aria-label="The app’s Your Journey screen: entries grouped by month, each with small card images, the date, the question asked and the first line of what was written.">
+          <div class="screen" aria-hidden="true">
+            <div class="status"><span>9:41</span><span class="island"></span><span class="sys">
+              <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#0E0E0E" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="25" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg>
+            </span></div>
+            <div class="appbar">
+              <span class="wm">HiDae</span>
+              <span class="acts">
+                <span class="s-body">繁</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+              </span>
+            </div>
+            <div class="scr">
+              <p class="j-title">Your Journey</p>
+              <p class="j-month">December 2026</p><div class="j-row"><div class="j-thumbs one"><img src="assets/draw/open-birdcage.jpg" alt=""></div><div class="j-text"><p class="j-date">Mon, 14 Dec</p><p class="j-q">“Why can’t I ever say no?”</p><p class="j-note">Said yes to another party I didn’t want to go to. Came home feeling empty.</p></div></div><div class="j-row"><div class="j-thumbs three"><img src="assets/draw/storm-teacup.jpg" alt=""><img src="assets/draw/rope-knot.jpg" alt=""><img src="assets/draw/fog-path.jpg" alt=""></div><div class="j-text"><p class="j-date">Thu, 3 Dec</p><p class="j-q">Exhaustion, Wall, Calm</p><p class="j-note">Worked till nine every night this week. Just want to lie down all weekend.</p></div></div><p class="j-month">November 2026</p><div class="j-row"><div class="j-thumbs one"><img src="assets/draw/paper-boat.jpg" alt=""></div><div class="j-text"><p class="j-date">Wed, 18 Nov</p><p class="j-q">“Why do I blame myself when he leaves me on read?”</p><p class="j-note">Waited all evening. Kept picking up my phone.</p></div></div><p class="j-month">October 2026</p><div class="j-row"><div class="j-thumbs one"><img src="assets/draw/tree-hug.jpg" alt=""></div><div class="j-text"><p class="j-date">Wed, 21 Oct</p><p class="j-q">“What’s stuck between my mum and me?”</p><p class="j-note">She asked how I’ve been. I just said “fine.”</p></div></div>
+            </div>
+            <div class="j-switch"><i><svg viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></i><i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="7" y="4" width="10" height="16" rx="1.5"/></svg></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="copy">
+        <p class="eyebrow">Your Journey</p>
+        <h2 id="journey-title"><span class="nb">Months from now, look back at</span> <em class="nb">what you couldn’t let go of.</em></h2>
+        <p>Entries you save are kept in Your Journey, grouped by month. Look back any time to see the cards, the question you asked, what you wrote, and what your Daemon asked and how you answered. Some things that felt stuck back then may read differently now. And you may notice you’ve written about the same thing more than once.</p>
+        <ul class="meet-points"><li>Edit your question or note later, or delete what you don’t want to keep.</li><li>Saved entries don’t disappear when your plan ends.</li></ul>
+        <p class="closing">The first entry you write today will read differently a few months from now.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Privacy -->
   <section class="privacy" aria-labelledby="privacy-title">
     <div class="wrap">
@@ -1170,7 +1234,7 @@ document.documentElement.classList.add("js");
         </div>
         <div class="faq-item">
           <h3>Is HiDae free?</h3>
-          <p>Yes, it is free to start, with no account needed. Drawing cards is always free, and the free plan includes 3 guided readings and 6 follow-up questions, with no time limit. A 7-day free trial of HiDae Pro opens every category and layout, and you can see the paid plans inside the app.</p>
+          <p>Yes, it is free to start, with no account needed. Drawing cards is always free, and the free plan includes 3 guided readings and 6 follow-up questions, with no time limit. A 7-day free trial of HiDae Pro opens every category and layout, and you can see the paid plans inside the app. The free plan saves up to 5 journal entries; the trial, Pro or the Content Pass keep saving without a limit. Entries you have saved don’t disappear when your plan ends.</p>
         </div>
         <div class="faq-item">
           <h3>Is HiDae therapy?</h3>
